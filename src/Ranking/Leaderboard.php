@@ -2,17 +2,17 @@
 declare(strict_types=1);
 namespace App\Ranking;
 use Doctrine\DBAL\Connection;
+use App\Infrastructure\SqlQuery;
 final class Leaderboard
 {
     public function __construct(private Connection $db,private RankingEngine $engine) {}
-    private function query(string $file,array $params): array
+    private function query(SqlQuery $file,array $params): array
     {
-        $sql=file_get_contents(__DIR__.'/../../database/ranking/'.$file.'.sql');
-        if($sql===false) throw new \RuntimeException('Ranking SQL unavailable');
+        $sql=$file->read('Ranking SQL unavailable');
         return $this->db->fetchAllAssociative($sql,$params);
     }
-    public function book(int $book): array {return $this->db->transactional(fn()=> $this->query('book-board',['book'=>$book]+RankingPolicy::bindings(RankingPolicy::active($this->db))));}
-    public function topic(int $book,int $topic): array {return $this->db->transactional(fn()=> $this->query('topic-board',['book'=>$book,'topic'=>$topic,'version'=>RankingPolicy::active($this->db)]));}
+    public function book(int $book): array {return $this->db->transactional(fn()=> $this->query(SqlQuery::RankingBookBoard,['book'=>$book]+RankingPolicy::bindings(RankingPolicy::active($this->db))));}
+    public function topic(int $book,int $topic): array {return $this->db->transactional(fn()=> $this->query(SqlQuery::RankingTopicBoard,['book'=>$book,'topic'=>$topic,'version'=>RankingPolicy::active($this->db)]));}
     /** Full rank, fixed-size page and personal neighbourhood, without exposing user IDs. */
     public function detail(int $book,?int $topic,?int $viewer,string $requestedPage): array
     {
@@ -21,10 +21,10 @@ final class Leaderboard
     private function readDetail(int $book,?int $topic,?int $viewer,string $requestedPage): array
     {
         $code=RankingPolicy::active($this->db);
-        $file=$topic===null?'book-board':'topic-board';
-        $source=file_get_contents(__DIR__.'/../../database/ranking/'.$file.'.sql');
-        $suffix=file_get_contents(__DIR__.'/../../database/ranking/board-detail.sql');
-        if($source===false||$suffix===false||!str_contains($source,"\n-- public preview\n")) throw new \RuntimeException('Ranking detail SQL unavailable');
+        $file=$topic===null?SqlQuery::RankingBookBoard:SqlQuery::RankingTopicBoard;
+        $source=$file->read('Ranking detail SQL unavailable');
+        $suffix=SqlQuery::RankingBoardDetail->read('Ranking detail SQL unavailable');
+        if(!str_contains($source,"\n-- public preview\n")) throw new \RuntimeException('Ranking detail SQL unavailable');
         $params=['book'=>$book,'viewer'=>$viewer??0,'page'=>min(2147483647,max(1,(int)$requestedPage)),'mine_page'=>(int)($requestedPage==='mine')];
         if($topic===null) $params+=RankingPolicy::bindings($code);
         else $params+=['topic'=>$topic,'version'=>$code];

@@ -2,7 +2,7 @@
 
 ## Pacchetti separati
 
-Lo ZIP privato di sviluppo continua a contenere il DB utente e `.env.local`: non trasferirlo sul server web. Il comando `python tools/build-production-r09c5c.py ../QuizPlatform_PROD_SOURCE.zip` genera un archivio sorgente separato (non sovrascrive un archivio esistente). Include solo codice, configurazione, SQL, migrazioni, asset web espliciti, lock Composer, questa guida e il piccolo registro `evidence/review-r05.json` di numeri/flag necessario all'editor. Non include testi/soluzioni grezzi, immagini di staging, dati personali, DB, `.env.local`, vendor, strumenti/test, cache o backup. Il registro R05 è una dipendenza runtime da eliminare quando A09 verrà risolta. Non è un rilascio pronto per il pubblico.
+Lo ZIP privato di sviluppo continua a contenere il DB utente e `.env.local`: non trasferirlo sul server web. Il comando `python tools/build-production-r09c5c.py ../QuizPlatform_PROD_SOURCE.zip` genera un archivio sorgente separato (non sovrascrive un archivio esistente). Include solo codice, configurazione, SQL, migrazioni, asset web espliciti, lock Composer, questa guida e il piccolo registro `config/editorial-review-r05.json` di numeri/flag necessario all'editor. Non include testi/soluzioni grezzi, immagini di staging, dati personali, DB, `.env.local`, vendor, strumenti/test, cache o backup. Il registro R05 è una dipendenza runtime da eliminare quando A09 verrà risolta. Non è un rilascio pronto per il pubblico.
 
 ## Configurazione obbligatoria sul server
 

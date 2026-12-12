@@ -1,13 +1,17 @@
-# Roadmap operativa — R09C6A
+# Roadmap operativa — R09C6B1B
 
-Baseline applicativa R09C5D2B; ultimo full locale confermato R09C5D2A (65/0/1). Il database aggiornato e le cinque regressioni mirate appartengono a D2B. R09C6A riordina documentazione e inventario senza alterare runtime, schema o contenuti.
+Baseline dati R09C5D2B; runtime R09C6B1; ultimo full locale confermato R09C5D2A (65/0/1). Il database aggiornato e le cinque regressioni mirate appartengono a D2B. R09C6A riordina documentazione e inventario senza alterare runtime, schema o contenuti.
 
 ## Ordine di lavoro attuale
 
 | Fase | Stato | Obiettivo e criterio di completamento |
 |---|---|---|
 | R09C6A | Eseguito, collaudo locale non ripetuto | Documentazione corrente, inventario applicativo, registro gate unico, conservazione delle evidenze e integrità del pacchetto. |
-| R09C6B | Prossimo | Revisione applicativa per modulo: servizi, controller, query, template, responsabilità e duplicazioni. Prima individuare problemi concreti, poi refactoring piccoli con regressioni; nessun cambio delle regole di gioco. |
+| R09C6B1 | Implementato; full locale aperto | Ricognizione per modulo e loader tipizzato delle 14 risorse SQL, senza modifiche agli statement. |
+| R09C6B1A | Documentazione aggiornata | README con creazione SQLite, migrazioni, configurazione Google OIDC e avvio da zero. Runtime e DB invariati. |
+| R09C6B1B | Implementato; full locale aperto | Rimozione data/evidence dal progetto, archivio storico separato, registro redazionale in config, var solo DB nel pacchetto. |
+| R09C6B2 | Prossimo | Orchestrazione quiz/ranking e audit redazionale; preservare rollback e autorizzazioni. |
+| R09C6B3 | Pianificato | Confronto semantico query, ridondanze e dipendenze; raccordo con C5E. |
 | R09C6C | Pianificato | Consolidamento GUI e verifica dei flussi reali a desktop/mobile, coerenza dei messaggi, accessibilità e regressioni browser. |
 | R09C6D | Pianificato | Consolidamento editoriale: registro delle segnalazioni e workflow persistente (A09), decisioni sui residui tipografici (A04), approvazioni e diritti (A14), privacy/retention (A15). Non pubblicare automaticamente. |
 | R09C6E | Pianificato | Gate cumulativo, verifica integrità, preparazione di un handoff pulito; aggiornamento del registro A01–A18. |

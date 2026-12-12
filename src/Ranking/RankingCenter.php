@@ -2,6 +2,7 @@
 declare(strict_types=1);
 namespace App\Ranking;
 use Doctrine\DBAL\Connection;
+use App\Infrastructure\SqlQuery;
 
 /** Read-only directory of public boards; the ranking formula and snapshot policy remain unchanged. */
 final class RankingCenter
@@ -20,8 +21,7 @@ final class RankingCenter
         $now ??= new \DateTimeImmutable('now',new \DateTimeZone('UTC'));
         $now=$now->setTimezone(new \DateTimeZone('UTC'));
         $format='Y-m-d\TH:i:s\Z';
-        $sql=file_get_contents(__DIR__.'/../../database/ranking/center.sql');
-        if($sql===false) throw new \RuntimeException('Ranking center SQL unavailable');
+        $sql=SqlQuery::RankingCenter->read('Ranking center SQL unavailable');
         if($selection)$sql.=' WHERE b.book_id=CAST(:selected_book AS INTEGER) AND b.topic_id=CAST(:selected_topic AS INTEGER)';
         return $this->db->fetchAllAssociative($sql,[
             'viewer'=>$viewer??0,

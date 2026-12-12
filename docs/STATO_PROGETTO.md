@@ -1,4 +1,4 @@
-# Stato del progetto e gate — R09C6A
+# Stato del progetto e gate — R09C6B1B
 
 Riferimento: R09C5D2B, 12 dicembre 2026. Catalogo di sviluppo: 9 libri, 12.474 domande, 12.454 pubblicate nel DB di sviluppo, 20 bozze. Ranking `local-cold-v2`, 7 migrazioni. Non è una attestazione di correttezza editoriale o di diritti di diffusione.
 
@@ -10,6 +10,8 @@ Riferimento: R09C5D2B, 12 dicembre 2026. Catalogo di sviluppo: 9 libri, 12.474 d
 | D2B, regressioni mirate | 5 gruppi positivi | Nuovo DB con nove libri, import già eseguito; dettagli `evidence/r09c5d2b/`. |
 | C6A | Inventario e regressioni mirate | Nessun nuovo full locale; vedere `evidence/r09c6a/`. |
 | Browser e hosting | Gate finale aperto | Non dedurre il collaudo di tutte le pagine HTTP o di produzione dal full CLI. |
+
+Le evidenze storiche sono conservate nell’archivio separato R09C6B1B; non sono più presenti nel progetto operativo. Il full con archivio ripristina i nove gruppi storici in isolamento; il gate locale B1/B1B resta aperto.
 
 ## Registro corrente delle criticità
 

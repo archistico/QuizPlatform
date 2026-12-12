@@ -3,6 +3,7 @@ declare(strict_types=1);
 namespace App\Content;
 use App\Editorial\EditorialAccess;
 use Doctrine\DBAL\Connection;
+use App\Infrastructure\SqlQuery;
 use App\Infrastructure\SqliteWrite;
 use Doctrine\DBAL\ParameterType;
 
@@ -26,9 +27,7 @@ final class RevisionMedia
     }
     private function sql(): string
     {
-        $sql=file_get_contents(dirname(__DIR__,2).'/database/media/visible.sql');
-        if ($sql===false) throw new \RuntimeException('Media SQL unavailable');
-        return $sql;
+        return SqlQuery::MediaVisible->read('Media SQL unavailable');
     }
     /** Metadata only. Phase is chosen by controller, not the request. */
     public function forQuestion(int $user,int $session,int $assignment,bool $correction=false): array

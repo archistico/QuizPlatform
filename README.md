@@ -1,4 +1,4 @@
-# QuizPlatform — R09C6B1A (sviluppo)
+# QuizPlatform — R09C6B1B (sviluppo)
 
 Piattaforma Symfony per quiz a scelta singola, catalogo per libro e argomento, allenamento, competizione, progressi personali e redazione. Il perimetro è congelato durante il consolidamento. Le immagini sono supportate a livello applicativo; le integrazioni di esercizi aperti (anche Vacanza) sono sospese. Non è una beta pubblicabile.
 
@@ -110,7 +110,7 @@ php bin/console app:ranking:activate local-cold-v2
 
 Per riottenere **tutti e nove i libri** utilizzare il DB di sviluppo incluso o un backup coerente di quel catalogo. Non esiste ancora un comando di bootstrap che ricostruisca integralmente tutti i libri da zero. Il DB incluso contiene anche utenti e partite di sviluppo: non va usato in produzione.
 
-Per i tre libri Difesa, Docente e Funzionari sono disponibili i JSON normalizzati e il caricatore R09C4D. Per importare soltanto quei tre libri in un DB nuovo o precedente che non li contiene, con server fermo e dopo backup:
+I JSON normalizzati di Difesa, Docente e Funzionari sono ora nell’archivio storico separato `QuizPlatform_R09C6B1B_ARCHIVIO.zip`. Il caricatore R09C4D richiede `data/imports/`: per ripetere una vecchia importazione, lavorare in una copia separata del progetto con i materiali storici ripristinati (non nella cartella operativa). Per importare soltanto quei tre libri in un DB nuovo o precedente che non li contiene, con server fermo e dopo backup:
 
 ```powershell
 python tools/load-books-r09c4d.py --db var/app-nuovo.db
@@ -206,13 +206,27 @@ Riferimenti ufficiali: [configurazione Symfony 7.4](https://symfony.com/doc/7.4/
 
 Il DB distribuito è lo stesso di R09C5D2B, ricevuto dall’utente dopo l’importazione dei tre libri R09C4D. Non occorre ripetere importazioni, migrazioni o attivazione del ranking. Per creare un nuovo DB o aggiornare una release precedente, seguire la sezione 3.
 
+## Struttura pulita del progetto
+
+`data/` ed `evidence/` non sono più distribuite nel progetto operativo. I 386 file originali sono conservati nel separato `QuizPlatform_R09C6B1B_ARCHIVIO.zip`, con manifest SHA-256. Conservare l’archivio privatamente e fuori dalla directory del sito. Non è una dipendenza del runtime. L’unico registro necessario all’editor è `config/editorial-review-r05.json`, copiato senza alterarne il contenuto.
+
+Nel pacchetto `var/` contiene soltanto `app.db`. Symfony crea cache, sessioni e altri file temporanei durante l’uso; il rate limiter conserva lo stato in `var/security/`. Non cancellare tali file mentre il server è in esecuzione. Prima di fare backup/aggiornamenti, fermare i worker e verificare la presenza di sidecar SQLite. Non eliminare file WAL/SHM o journal arbitrariamente.
+
 ## Collaudo
 
 ```powershell
 python tools/test-all.py --full
 ```
 
-Ultimo full confermato dall’utente: R09C5D2A, 65 PASS, 0 FAIL, 1 SKIP (EPUB facoltativo). R09C5D2B: cinque regressioni mirate sul nuovo database. R09C6A ha riordinato la documentazione. R09C6B1 centralizza il caricamento delle 14 risorse SQL operative senza cambiare le query. Vedi `docs/REVISIONE_CODICE_R09C6B1.md` e `evidence/r09c6b1/`. R09C6B1A estende il README con le procedure di installazione, database e Google OIDC, senza modifiche al runtime. Il nuovo full Symfony resta da eseguire (attesi 66 PASS, 0 FAIL, 1 SKIP se tutti i gruppi passano).
+Per ripetere anche i nove gruppi che dipendono dagli input storici, conservare lo ZIP dell’archivio accanto alla directory del progetto ed eseguire (server fermo):
+
+```powershell
+python tools/test-all.py --full --archive ../QuizPlatform_R09C6B1B_ARCHIVIO.zip
+```
+
+Il runner verifica il manifest e ripristina gli input soltanto in una copia temporanea, senza ricreare `data/` ed `evidence/` nel progetto. Per gli strumenti storici eseguiti manualmente utilizzare una copia separata con gli input ripristinati. I percorsi storici nei dossier si riferiscono all’archivio, non alla cartella di lavoro.
+
+Ultimo full confermato dall’utente: R09C5D2A, 65 PASS, 0 FAIL, 1 SKIP (EPUB facoltativo). R09C5D2B: cinque regressioni mirate sul nuovo database. R09C6A ha riordinato la documentazione. R09C6B1 centralizza il caricamento delle 14 risorse SQL operative senza cambiare le query. Vedi `docs/REVISIONE_CODICE_R09C6B1.md` e lo storico `evidence/r09c6b1/` nell’archivio separato. R09C6B1A estende il README con le procedure di installazione, database e Google OIDC, senza modifiche al runtime. R09C6B1B separa gli input storici e conserva il registro redazionale in `config/editorial-review-r05.json`. Il nuovo full Symfony resta da eseguire. Il gate ordinario attende 58 PASS, 0 FAIL, 10 SKIP (9 gruppi storici + EPUB facoltativo); con l’archivio attende 67 PASS, 0 FAIL, 1 SKIP, se tutti i gruppi passano.
 
 Per l’audit browser reale isolato, installare Playwright/Chromium se necessario e usare `python tools/audit-browser-ux06.py --adaptive`. Vedi `docs/OPERAZIONI.md` per le altre procedure.
 

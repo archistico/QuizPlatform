@@ -3,6 +3,7 @@ declare(strict_types=1);
 namespace App\Quiz;
 
 use Doctrine\DBAL\Connection;
+use App\Infrastructure\SqlQuery;
 use App\Infrastructure\SqliteWrite;
 
 /** Internal service: caller must supply the authenticated user ID, never a request parameter. */
@@ -106,8 +107,7 @@ final class SessionEngine
 
     public function activeSummary(int $user): ?array
     {
-        $sql=file_get_contents(dirname(__DIR__,2).'/database/quiz/active.sql');
-        if ($sql===false) throw new \RuntimeException('Active session SQL unavailable');
+        $sql=SqlQuery::QuizActive->read('Active session SQL unavailable');
         $row=$this->db->fetchAssociative($sql,['user'=>$user]);
         return $row===false?null:$row;
     }
@@ -189,8 +189,7 @@ final class SessionEngine
     {
         return $this->db->transactional(function () use ($user,$session) {
             $s=$this->owned($user,$session);
-            $sql=file_get_contents(dirname(__DIR__,2).'/database/quiz/results.sql');
-            if ($sql===false) throw new \RuntimeException('Results SQL unavailable');
+            $sql=SqlQuery::QuizResults->read('Results SQL unavailable');
             $rows=$this->db->fetchAllAssociative($sql,[$session]);
             $counts=['correct'=>0,'incorrect'=>0,'omitted'=>0,'unanswered'=>0,'invalidated'=>0];
             $competitive=0;

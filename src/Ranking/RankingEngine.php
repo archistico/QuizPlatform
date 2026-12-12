@@ -2,6 +2,7 @@
 declare(strict_types=1);
 namespace App\Ranking;
 use Doctrine\DBAL\Connection;
+use App\Infrastructure\SqlQuery;
 use App\Infrastructure\SqliteWrite;
 
 final class RankingEngine
@@ -13,8 +14,7 @@ final class RankingEngine
     }
     private function calculateFor(int $user,int $book,string $code): array
     {
-        $sql=file_get_contents(__DIR__.'/../../database/ranking/evidence.sql');
-        if ($sql===false) throw new \RuntimeException('Ranking SQL unavailable');
+        $sql=SqlQuery::RankingEvidence->read('Ranking SQL unavailable');
         return $this->strategy->calculate($this->db->fetchAllAssociative($sql,['user'=>$user,'book'=>$book]),$code);
     }
     private function versionId(string $code,string $now): int

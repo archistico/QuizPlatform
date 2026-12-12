@@ -11,7 +11,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 FILES = ('composer.json', 'composer.lock', 'bin/console', 'config/bundles.php',
          'config/routes.yaml', 'config/services.yaml', 'public/index.php',
          'public/assets/style.css', 'public/assets/editorial-options.js',
-         'evidence/review-r05.json', 'docs/PRODUZIONE_R09C5C.md')
+         'config/editorial-review-r05.json', 'docs/PRODUZIONE_R09C5C.md')
 TREES = {'src': '.php', 'templates': '.twig', 'config/packages': '.yaml',
          'database': '.sql', 'migrations': '.php'}
 PROD_ENV = b'''APP_ENV=prod

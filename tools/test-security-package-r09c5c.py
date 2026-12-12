@@ -33,8 +33,8 @@ with tempfile.TemporaryDirectory(prefix='quiz-c5c-') as td:
         check(files['.env']==builder.PROD_ENV and b'APP_ENV=prod' in files['.env'] and b'APP_SECRET=\n' in files['.env'],'generated empty production env')
         check(not any(x.startswith(('var/','data/','tools/','prototype/','vendor/','artifacts/')) or x.endswith(('.db','.epub','.zip','.env.local')) for x in files),'no dev data or tooling')
         check({x for x in files if x.startswith('public/')}=={'public/index.php','public/assets/style.css','public/assets/editorial-options.js'},'exact public paths')
-        check({x for x in files if x.startswith('evidence/')}=={'evidence/review-r05.json'},'only required flag register')
-        flags=json.loads(files['evidence/review-r05.json']);check(all(set(x)=={'number','flags'} for x in flags['issues']),'flag register has no source text')
+        check('config/editorial-review-r05.json' in files and not any(x.startswith('evidence/') for x in files),'only required flag register')
+        flags=json.loads(files['config/editorial-review-r05.json']);check(all(set(x)=={'number','flags'} for x in flags['issues']),'flag register has no source text')
         check(files['composer.lock']==(root/'composer.lock').read_bytes(),'locked dependencies preserved')
         check(all((p.relative_to(root).as_posix() in files) for p in (root/'migrations').glob('*.php')),'all migrations included')
     # The builder must reject a new public file, and unknown runtime extensions.

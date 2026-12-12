@@ -1,6 +1,6 @@
-# Architettura applicativa corrente — R09C6A
+# Architettura applicativa corrente — R09C6B1B
 
-Symfony 7.4 / PHP ^8.4 / Twig / SQLite. Applicazione server-rendered, CSS e JavaScript nativi; non richiede un frontend Node in produzione. L'inventario statico è in `../evidence/r09c6a/inventory.json`. Questo documento descrive responsabilità attuali, non certifica l'assenza di difetti.
+Symfony 7.4 / PHP ^8.4 / Twig / SQLite. Applicazione server-rendered, CSS e JavaScript nativi; non richiede un frontend Node in produzione. L'inventario statico storico è in `evidence/r09c6b1/inventory.json` nell’archivio separato. Questo documento descrive responsabilità attuali, non certifica l'assenza di difetti.
 
 ## Mappa dei componenti
 
@@ -31,8 +31,10 @@ Il ranking usa le evidenze ammissibili, non tutte le risposte; la policy v2 camb
 
 Una mutazione deve ottenere il writer lock prima di letture mutabili; `SqliteWrite` coordina le transazioni e non ripete mutazioni già avviate. Ogni connessione ha foreign key e busy timeout. Non imporre WAL senza misura/decisione. Le migrazioni esplicite rappresentano lo schema; vietati `doctrine:schema:update --force` e `doctrine:migrations:diff` automatici.
 
-Il markup autorizzato è separato dal testo semplice. Le immagini BLOB sono legate a revisioni e slot, autorizzate per assegnazione esposta/risposta confermata. L'editor testuale blocca la modifica/approvazione delle revisioni illustrate per non perdere asset: è una limitazione conosciuta, non un editor completo. Il registro `evidence/review-r05.json` è ancora una dipendenza del runtime redazionale e del pacchetto produzione; non cancellare l'intera cartella evidence durante la pulizia.
+Il markup autorizzato è separato dal testo semplice. Le immagini BLOB sono legate a revisioni e slot, autorizzate per assegnazione esposta/risposta confermata. L'editor testuale blocca la modifica/approvazione delle revisioni illustrate per non perdere asset: è una limitazione conosciuta, non un editor completo. Il registro `config/editorial-review-r05.json` è la sola risorsa trasferita dalle evidenze al runtime redazionale e al pacchetto produzione. Le directory storiche data/evidence non sono più dipendenze runtime.
 
 ## Priorità per C6B
+
+C6B1 ha introdotto `App\Infrastructure\SqlQuery`, enum delle 14 query operative esterne: unico loader, SQL invariati, nessuna cache. La ricognizione e le attività residue sono in `REVISIONE_CODICE_R09C6B1.md`.
 
 Revisionare responsabilità e accoppiamento di SessionEngine/QuizController, RankingEngine/Leaderboard/RankingCenter e query, poi redazione/tipografia, identità/infrastruttura. Misurare complessità e duplicazione effettiva; distinguere duplicazioni intenzionali (versioni di policy, test storici, migrazioni) da duplicazioni pericolose. Preferire cambi piccoli, con test mirati e gate cumulativo; nessuna riscrittura generale. Verificare che ogni servizio e risorsa classificati come candidati alla rimozione non siano usati da container DI, route, CLI, Twig, strumenti, test, SQL o generatore produzione. Non cancellare sulla sola base di una ricerca testuale.

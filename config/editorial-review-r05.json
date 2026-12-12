@@ -1,0 +1,236 @@
+{
+  "questions": 501,
+  "topics": 43,
+  "issues": [
+    {
+      "number": 1,
+      "flags": [
+        "prompt_difference"
+      ]
+    },
+    {
+      "number": 4,
+      "flags": [
+        "solution_text_mismatch"
+      ]
+    },
+    {
+      "number": 8,
+      "flags": [
+        "prompt_difference"
+      ]
+    },
+    {
+      "number": 61,
+      "flags": [
+        "prompt_difference"
+      ]
+    },
+    {
+      "number": 62,
+      "flags": [
+        "prompt_difference"
+      ]
+    },
+    {
+      "number": 63,
+      "flags": [
+        "prompt_difference"
+      ]
+    },
+    {
+      "number": 64,
+      "flags": [
+        "prompt_difference"
+      ]
+    },
+    {
+      "number": 66,
+      "flags": [
+        "prompt_difference"
+      ]
+    },
+    {
+      "number": 67,
+      "flags": [
+        "prompt_difference"
+      ]
+    },
+    {
+      "number": 75,
+      "flags": [
+        "solution_text_mismatch"
+      ]
+    },
+    {
+      "number": 84,
+      "flags": [
+        "prompt_difference"
+      ]
+    },
+    {
+      "number": 85,
+      "flags": [
+        "prompt_difference"
+      ]
+    },
+    {
+      "number": 88,
+      "flags": [
+        "prompt_difference"
+      ]
+    },
+    {
+      "number": 96,
+      "flags": [
+        "prompt_difference"
+      ]
+    },
+    {
+      "number": 100,
+      "flags": [
+        "prompt_difference"
+      ]
+    },
+    {
+      "number": 134,
+      "flags": [
+        "prompt_difference"
+      ]
+    },
+    {
+      "number": 144,
+      "flags": [
+        "prompt_difference"
+      ]
+    },
+    {
+      "number": 150,
+      "flags": [
+        "prompt_difference"
+      ]
+    },
+    {
+      "number": 170,
+      "flags": [
+        "solution_text_mismatch"
+      ]
+    },
+    {
+      "number": 199,
+      "flags": [
+        "solution_text_mismatch"
+      ]
+    },
+    {
+      "number": 230,
+      "flags": [
+        "option_labels",
+        "ambiguous_solution_label",
+        "solution_text_mismatch"
+      ]
+    },
+    {
+      "number": 286,
+      "flags": [
+        "prompt_difference"
+      ]
+    },
+    {
+      "number": 291,
+      "flags": [
+        "solution_text_mismatch"
+      ]
+    },
+    {
+      "number": 344,
+      "flags": [
+        "solution_text_mismatch"
+      ]
+    },
+    {
+      "number": 363,
+      "flags": [
+        "prompt_difference"
+      ]
+    },
+    {
+      "number": 386,
+      "flags": [
+        "prompt_difference"
+      ]
+    },
+    {
+      "number": 394,
+      "flags": [
+        "prompt_difference"
+      ]
+    },
+    {
+      "number": 396,
+      "flags": [
+        "solution_text_mismatch"
+      ]
+    },
+    {
+      "number": 406,
+      "flags": [
+        "solution_text_mismatch"
+      ]
+    },
+    {
+      "number": 411,
+      "flags": [
+        "prompt_difference"
+      ]
+    },
+    {
+      "number": 412,
+      "flags": [
+        "prompt_difference"
+      ]
+    },
+    {
+      "number": 418,
+      "flags": [
+        "prompt_difference"
+      ]
+    },
+    {
+      "number": 424,
+      "flags": [
+        "prompt_difference"
+      ]
+    },
+    {
+      "number": 448,
+      "flags": [
+        "prompt_difference"
+      ]
+    },
+    {
+      "number": 470,
+      "flags": [
+        "prompt_difference"
+      ]
+    },
+    {
+      "number": 488,
+      "flags": [
+        "prompt_difference"
+      ]
+    },
+    {
+      "number": 501,
+      "flags": [
+        "solution_text_mismatch"
+      ]
+    }
+  ],
+  "flag_counts": {
+    "prompt_difference": 27,
+    "solution_text_mismatch": 10,
+    "option_labels": 1,
+    "ambiguous_solution_label": 1
+  }
+}

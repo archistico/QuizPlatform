@@ -1,4 +1,4 @@
-# Indice della documentazione — R09C6A
+# Indice della documentazione — R09C6B1
 
 Il README e i documenti correnti sono il punto di ingresso. I dossier specialistici mantengono le informazioni tecniche e la storia delle decisioni; i loro gate e numeri sono quelli delle release indicate. Non eseguire istruzioni storiche senza confronto con `OPERAZIONI.md`. I nomi e percorsi storici sono conservati per non rompere riferimenti, test e build.
 
@@ -9,6 +9,7 @@ Il README e i documenti correnti sono il punto di ingresso. I dossier specialist
 - [ARCHITETTURA](ARCHITETTURA.md)
 - [OPERAZIONI](OPERAZIONI.md)
 - [INDICE_DOCUMENTAZIONE](INDICE_DOCUMENTAZIONE.md)
+- [REVISIONE_CODICE_R09C6B1](REVISIONE_CODICE_R09C6B1.md)
 
 ## Contratti e specifiche di dominio (leggere insieme ai documenti correnti)
 
@@ -66,7 +67,7 @@ Il README e i documenti correnti sono il punto di ingresso. I dossier specialist
 ## Storico e materiali non pubblici
 
 - [README precedente](history/README_R09C5D2B.md) e [roadmap precedente](history/ROADMAP_R09C5D2B.md): snapshot integrali, non istruzioni correnti.
-- `../evidence/`: report originali, fixture, registri e risultati di audit; alcuni sono letti da strumenti e `review-r05.json` anche dal runtime.
-- `../data/imports/` e `../data/staging/`: estrazioni editoriali e immagini private, non asset pubblici.
+- `evidence/` (solo nell’archivio storico separato): report originali, fixture, registri e risultati di audit. I dossier storici fanno riferimento a questi percorsi. Registro runtime trasferito in `../config/editorial-review-r05.json`.
+- `data/imports/` e `data/staging/` (solo nell’archivio storico separato): estrazioni editoriali e immagini private, non asset pubblici. Vedi README per il replay senza sporcare il progetto.
 - `../prototype/`: prototipo grafico storico.
 - `../tools/`: test cumulativi, import, replay, build e diagnostica; non distribuire in produzione.

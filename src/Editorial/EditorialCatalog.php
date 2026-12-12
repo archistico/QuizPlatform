@@ -2,6 +2,7 @@
 declare(strict_types=1);
 namespace App\Editorial;
 use Doctrine\DBAL\Connection;
+use App\Infrastructure\SqlQuery;
 use App\Infrastructure\SqliteWrite;
 use App\Ranking\RankingEngine;
 final class EditorialCatalog {
@@ -13,7 +14,7 @@ final class EditorialCatalog {
  public function questions(int $actor,int $book): array {
   $this->access->requireEditor($actor);$b=$this->book($book);
   $rows=$this->db->fetchAllAssociative("SELECT q.id,q.source_number,t.title AS topic,a.title AS area,r.id AS revision_id,r.status,r.revision,(SELECT COUNT(*) FROM answer_option o WHERE o.revision_id=r.id AND o.is_correct=1) AS solutions, (SELECT COUNT(*) FROM question_revision p WHERE p.question_id=q.id AND p.status='published') AS published FROM question q JOIN topic t ON t.id=q.topic_id JOIN macro_area a ON a.id=t.macro_area_id JOIN question_revision r ON r.question_id=q.id AND r.revision=(SELECT MAX(x.revision) FROM question_revision x WHERE x.question_id=q.id) WHERE a.book_id=? ORDER BY a.position,t.position,q.source_number",[$book]);
-  $flags=[];if($b['slug']==='501-quiz-lingua-italiana') { $report=json_decode(file_get_contents(__DIR__.'/../../evidence/review-r05.json'),true,512,JSON_THROW_ON_ERROR);foreach($report['issues'] as $issue)$flags[$issue['number']]=$issue['flags']; }
+  $flags=[];if($b['slug']==='501-quiz-lingua-italiana') { $report=json_decode(file_get_contents(__DIR__.'/../../config/editorial-review-r05.json'),true,512,JSON_THROW_ON_ERROR);foreach($report['issues'] as $issue)$flags[$issue['number']]=$issue['flags']; }
   foreach($rows as &$row)$row['flags']=$flags[$row['source_number']]??[];unset($row);
   return ['book'=>$b,'questions'=>$rows,'audit'=>$this->history($actor,$book)];
  }
@@ -30,7 +31,7 @@ final class EditorialCatalog {
   $this->write($actor,$question,$expected,function($r)use($actor,$question,$allowMedia){if(!$allowMedia && $this->db->fetchOne('SELECT 1 FROM revision_media WHERE revision_id=? LIMIT 1',[$r['id']]))throw new \DomainException('Approvazione sospesa: serve un editor illustrato.');if($r['status']!=='draft')throw new \DomainException('Solo una bozza può essere approvata.');$opts=$this->db->fetchAllAssociative('SELECT label,label_markup,is_correct FROM answer_option WHERE revision_id=? ORDER BY position',[$r['id']]);$correct=[];foreach($opts as $i=>$o)if((int)$o['is_correct']===1)$correct[]=$i+1;if(count($correct)!==1)throw new \DomainException('Serve una soluzione univoca.');RevisionInput::validate($r['prompt'],$r['explanation']??'',array_column($opts,'label'),$correct[0]);\App\Content\InlineText::verified($r['prompt'],$r['prompt_markup']);\App\Content\InlineText::verified($r['explanation']??'',$r['explanation_markup']);foreach($opts as $o)\App\Content\InlineText::verified($o['label'],$o['label_markup']);$this->db->update('question_revision',['status'=>'published'],['id'=>$r['id']]);$this->audit($actor,(int)$r['book_id'],$question,(int)$r['id'],'publish_revision');if($r['book_status']==='published')$this->ranking->rebuild((int)$r['book_id']);});
  }
  public function retire(int $actor,int $question,int $expected): void {
-  $this->write($actor,$question,$expected,function($r)use($actor,$question){$this->db->executeStatement("UPDATE question_revision SET status='retired' WHERE question_id=? AND status IN ('published','draft')",[$question]);$sql=file_get_contents(__DIR__.'/../../database/quiz/close-withdrawn.sql');if($sql===false)throw new \RuntimeException('Withdrawal SQL unavailable');$this->db->executeStatement($sql);$this->audit($actor,(int)$r['book_id'],$question,(int)$r['id'],'retire');if($r['book_status']==='published')$this->ranking->rebuild((int)$r['book_id']);});
+  $this->write($actor,$question,$expected,function($r)use($actor,$question){$this->db->executeStatement("UPDATE question_revision SET status='retired' WHERE question_id=? AND status IN ('published','draft')",[$question]);$sql=SqlQuery::QuizCloseWithdrawn->read('Withdrawal SQL unavailable');$this->db->executeStatement($sql);$this->audit($actor,(int)$r['book_id'],$question,(int)$r['id'],'retire');if($r['book_status']==='published')$this->ranking->rebuild((int)$r['book_id']);});
  }
  public function publishBook(int $actor,int $book): void {
   SqliteWrite::run($this->db,function()use($actor,$book){$this->access->requireEditor($actor);$b=$this->book($book);if($b['status']!=='draft')throw new \DomainException('Solo libri in bozza.');$n=$this->db->fetchOne("SELECT COUNT(*) FROM question_revision r JOIN question q ON q.id=r.question_id JOIN topic t ON t.id=q.topic_id JOIN macro_area a ON a.id=t.macro_area_id WHERE a.book_id=? AND r.status='published' AND (SELECT COUNT(*) FROM answer_option o WHERE o.revision_id=r.id)>=2 AND (SELECT COUNT(*) FROM answer_option o WHERE o.revision_id=r.id AND o.is_correct=1)=1",[$book]);if(!(int)$n)throw new \DomainException('Nessuna domanda approvata.');$this->db->update('book',['status'=>'published'],['id'=>$book]);$this->audit($actor,$book,null,null,'publish_book');$this->ranking->rebuild($book);});
