@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace App\Content;
-use App\Editorial\EditorialAccess;
+use App\Editorial\{EditorialAccess,EditorialAudit};
 use Doctrine\DBAL\Connection;
 use App\Infrastructure\SqliteWrite;
 
@@ -43,14 +43,14 @@ final class MultiTypographyRecovery
                 $r=$rows[$entry['book']][$entry['number']][0];
                 $this->db->insert('question_revision',['question_id'=>$r['question_id'],'revision'=>(int)$r['revision']+1,'prompt'=>$r['prompt'],'explanation'=>$r['explanation'],'status'=>'draft','prompt_markup'=>$entry['next'][0],'explanation_markup'=>$entry['next_explanation']]);$id=(int)$this->db->lastInsertId();
                 foreach($r['options'] as $i=>$o)$this->db->insert('answer_option',['revision_id'=>$id,'position'=>$o['position'],'label'=>$o['label'],'is_correct'=>$o['is_correct'],'label_markup'=>$entry['next'][$i+1]]);
-                $this->db->insert('editorial_audit',['actor_id'=>$actor,'book_id'=>$r['book_id'],'question_id'=>$r['question_id'],'revision_id'=>$id,'action'=>'save','recorded_at'=>gmdate('c')]);
+                EditorialAudit::record($this->db,$actor,(int)$r['book_id'],(int)$r['question_id'],$id,'save');
                 if($publish){
                     // The planner has proved exact text/solution identity and excludes all media
                     // and option changes. Eligibility and historical evidence cannot change.
                     // No snapshot rebuild: preserve even the original IDs and timestamps.
                     $changed=$this->db->update('question_revision',['status'=>'published'],['id'=>$id,'status'=>'draft']);
                     if($changed!==1)throw new \LogicException('Draft publication failed.');
-                    $this->db->insert('editorial_audit',['actor_id'=>$actor,'book_id'=>$r['book_id'],'question_id'=>$r['question_id'],'revision_id'=>$id,'action'=>'publish_revision','recorded_at'=>gmdate('c')]);
+                    EditorialAudit::record($this->db,$actor,(int)$r['book_id'],(int)$r['question_id'],$id,'publish_revision');
                     $published[]=$id;
                 }
                 $created[]=['book'=>$entry['book'],'number'=>$entry['number'],'base'=>$entry['base'],'draft'=>$id];

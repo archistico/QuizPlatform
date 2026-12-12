@@ -1,4 +1,4 @@
-# QuizPlatform — R09C6B1B (sviluppo)
+# QuizPlatform — R09C6C1 (sviluppo)
 
 Piattaforma Symfony per quiz a scelta singola, catalogo per libro e argomento, allenamento, competizione, progressi personali e redazione. Il perimetro è congelato durante il consolidamento. Le immagini sono supportate a livello applicativo; le integrazioni di esercizi aperti (anche Vacanza) sono sospese. Non è una beta pubblicabile.
 
@@ -226,7 +226,7 @@ python tools/test-all.py --full --archive ../QuizPlatform_R09C6B1B_ARCHIVIO.zip
 
 Il runner verifica il manifest e ripristina gli input soltanto in una copia temporanea, senza ricreare `data/` ed `evidence/` nel progetto. Per gli strumenti storici eseguiti manualmente utilizzare una copia separata con gli input ripristinati. I percorsi storici nei dossier si riferiscono all’archivio, non alla cartella di lavoro.
 
-Ultimo full confermato dall’utente: R09C5D2A, 65 PASS, 0 FAIL, 1 SKIP (EPUB facoltativo). R09C5D2B: cinque regressioni mirate sul nuovo database. R09C6A ha riordinato la documentazione. R09C6B1 centralizza il caricamento delle 14 risorse SQL operative senza cambiare le query. Vedi `docs/REVISIONE_CODICE_R09C6B1.md` e lo storico `evidence/r09c6b1/` nell’archivio separato. R09C6B1A estende il README con le procedure di installazione, database e Google OIDC, senza modifiche al runtime. R09C6B1B separa gli input storici e conserva il registro redazionale in `config/editorial-review-r05.json`. Il nuovo full Symfony resta da eseguire. Il gate ordinario attende 58 PASS, 0 FAIL, 10 SKIP (9 gruppi storici + EPUB facoltativo); con l’archivio attende 67 PASS, 0 FAIL, 1 SKIP, se tutti i gruppi passano.
+Ultimo full riferito dall’utente: 58 PASS, 0 FAIL, 10 SKIP, compatibile con R09C6B1B (non dimostra il collaudo dei due gruppi aggiunti in B2). R09C6C1 conserva i test B2/B3 e aggiunge il contratto di accessibilità statica dei template. Il runner stampa versione, cartella e conteggi dei gruppi prima di avviare i test. Verificare che compaia `QuizPlatform R09C6C1` e che la cartella sia quella appena estratta. Il gate ordinario attende 62 PASS, 0 FAIL, 10 SKIP (9 gruppi storici + EPUB facoltativo); con l’archivio attende 71 PASS, 0 FAIL, 1 SKIP, se tutti i gruppi passano. Nessuna migrazione o importazione per questa release.
 
 Per l’audit browser reale isolato, installare Playwright/Chromium se necessario e usare `python tools/audit-browser-ux06.py --adaptive`. Vedi `docs/OPERAZIONI.md` per le altre procedure.
 

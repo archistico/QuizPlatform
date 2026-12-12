@@ -2,7 +2,7 @@
 declare(strict_types=1);
 namespace App\Controller;
 use App\Identity\CurrentAccount;
-use App\Quiz\{SessionEngine,ActiveSessionConflict};
+use App\Quiz\{SessionEngine,ActiveSessionConflict,QuizPlay};
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\{Request,Response};
 use Symfony\Component\Routing\Attribute\Route;
@@ -10,7 +10,7 @@ use Symfony\Component\Security\Csrf\{CsrfToken,CsrfTokenManagerInterface};
 
 final class QuizController extends AbstractController
 {
-    public function __construct(private SessionEngine $engine,private CurrentAccount $account,private CsrfTokenManagerInterface $csrf,private \App\Ranking\RankingEngine $ranking,private \App\Content\RevisionMedia $media) {}
+    public function __construct(private SessionEngine $engine,private CurrentAccount $account,private CsrfTokenManagerInterface $csrf,private QuizPlay $play,private \App\Content\RevisionMedia $media) {}
     private function run(Request $request, callable $action): Response
     {
         try {
@@ -33,7 +33,7 @@ final class QuizController extends AbstractController
     public function start(Request $r,int $topic): Response { return $this->run($r,function(int $u)use($r,$topic){
         if(!$this->verify($r,'start-'.$topic))return $this->denied();
         $mode=$r->request->getString('mode');
-        try { $id=$mode==='review'?$this->engine->startReview($u,$topic):$this->engine->start($u,$topic,$mode); }
+        try { $id=$this->play->start($u,$topic,$mode); }
         catch (ActiveSessionConflict) { return $this->conflict($u,$topic,$mode); }
         return $this->expose($u,$id);
     }); }
@@ -78,7 +78,7 @@ final class QuizController extends AbstractController
         if (!$this->verify($r,'switch-'.$id.'-'.$topic)) return $this->denied();
         $mode=$r->request->getString('mode');
         if (!in_array($mode,['competitive','practice','review'],true)) return $this->denied();
-        try { $next=$this->engine->switchSession($u,$id,$topic,$mode,fn()=>$this->ranking->afterQuizMutation($u,$id,fn()=>$this->engine->abandon($u,$id))); }
+        try { $next=$this->play->switchSession($u,$id,$topic,$mode); }
         catch (ActiveSessionConflict) { return $this->conflict($u,$topic,$mode); }
         catch (\DomainException|\InvalidArgumentException) {
             $active=$this->engine->activeSummary($u); $target=$this->engine->topicSummary($topic);
@@ -98,7 +98,7 @@ final class QuizController extends AbstractController
         if(!$this->verify($r,'answer-'.$id))return $this->denied();
         $q=$r->request->getInt('question');$o=$r->request->getInt('option');
         if($q<1||$o<1)return new Response('Seleziona una risposta.',400);
-        $this->ranking->afterQuizMutation($u,$id,fn()=>$this->engine->answer($u,$id,$q,$o));
+        $this->play->answer($u,$id,$q,$o);
         return $this->redirectToRoute('quiz_correction',['id'=>$id,'question'=>$q],303);
     }); }
     #[Route('/quiz/{id}/correzione/{question}',name:'quiz_correction',requirements:['id'=>'[1-9][0-9]*','question'=>'[1-9][0-9]*'],methods:['GET'])]
@@ -108,7 +108,7 @@ final class QuizController extends AbstractController
     #[Route('/quiz/{id}/abbandona',name:'quiz_abandon',requirements:['id'=>'[1-9][0-9]*'],methods:['POST'])]
     public function abandon(Request $r,int $id): Response { return $this->run($r,function(int $u)use($r,$id){
         if(!$this->verify($r,'abandon-'.$id))return $this->denied();
-        try { $this->ranking->afterQuizMutation($u,$id,fn()=>$this->engine->abandon($u,$id)); }
+        try { $this->play->abandon($u,$id); }
         catch (\DomainException $e) { if ($this->engine->results($u,$id)['status']!=='completed') throw $e; }
         return $this->redirectToRoute('quiz_results',['id'=>$id],303);
     }); }

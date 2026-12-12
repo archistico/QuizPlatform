@@ -14,6 +14,7 @@ enum SqlQuery: string
     case QuizActive = 'quiz/active';
     case QuizCloseWithdrawn = 'quiz/close-withdrawn';
     case QuizResults = 'quiz/results';
+    case QuizSelectQuestions = 'quiz/select-questions';
     case RankingBoardDetail = 'ranking/board-detail';
     case RankingBookBoard = 'ranking/book-board';
     case RankingCenter = 'ranking/center';

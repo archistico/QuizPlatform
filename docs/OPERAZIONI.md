@@ -1,4 +1,4 @@
-# Procedure operative correnti — R09C6B1B
+# Procedure operative correnti — R09C6C1
 
 ## Sviluppo e aggiornamenti
 
@@ -30,3 +30,15 @@ Tipografia: recuperare `evidence/r09c4f2/candidates.json` dall’archivio in una
 `data/` e `evidence/` sono escluse dal progetto operativo; archivio separato privato con manifest. `var/` contiene solo `app.db` nello ZIP, ma cache e stato di sicurezza possono essere ricreati durante l’esecuzione. Non cancellarli a server attivo.
 
 Verifiche R09C6B1B: gate indipendente ordinario 40 PASS / 0 FAIL / 28 SKIP (18 integrazioni, 9 gruppi storici, 1 EPUB opzionale); tutti i 9 gruppi storici eseguiti separatamente in una copia con i 386 file verificati dell’archivio, 9/9 PASS. Nuovo test di pulizia 12/12, produzione 17/17, PHP lint 107/107. Il full Symfony/DBAL rimane aperto.
+
+R09C6B2: `php tools/test-use-cases-r09c6b2.php` verifica le collaborazioni con test double; `php tools/test-use-cases-dbal-r09c6b2.php` richiede vendor e PDO SQLite, usa un DB in memoria e verifica rollback, snapshot, cambio sessione e audit. Il secondo gruppo è incluso in `--full`. Nessuna migrazione.
+
+Esito R09C6B2 nel container: runner ordinario 41 PASS / 0 FAIL / 29 SKIP (19 integrazioni, 9 gruppi storici, 1 EPUB opzionale); nuovo gruppo di collaborazione 13/13, lint PHP 111/111. Integrazioni effettive non eseguite: vendor e PDO SQLite assenti. Full previsto 60/0/10, oppure 69/0/1 con archivio, da confermare localmente.
+
+R09C6B3: `python tools/test-query-contract-r09c6b3.py` controlla la parità delle popolazioni e legge il DB di sviluppo in sola lettura. Il runner stampa versione e cartella. Full atteso 61/0/10 (70/0/1 con archivio); il riepilogo utente 58/0/10 non conferma B2. Le regressioni B2 sono ancora incluse.
+
+Esito C6B3: 42 PASS / 0 FAIL / 29 SKIP nel runner ordinario; 11/11 contratto SQL, 20/20 loader, 17/17 produzione e contesa, lint PHP 111/111. Inventario statico verificato. Nessun full locale o replay storico eseguito in questo incremento.
+
+R09C6C1: `python tools/test-interface-r09c6c1.py` verifica i contratti statici; full atteso 62/0/10 (71/0/1 con archivio). Per i controlli Chromium su fixture, usare `python tools/test-ui-ux05.py --browser`, `python tools/test-editorial-ui-r09c3b.py --browser` e `python tools/test-media-ui-r09c4g1.py --browser`. Per il sito reale usare `python tools/audit-browser-ux06.py --adaptive`, che verifica anche i titoli delle pagine. Non confondere fixture CSS/JS con il runtime effettivo; C6C2 richiede il report reale. Non conservare gli screenshot nel pacchetto operativo.
+
+Esito C6C1: 23 gruppi Python e self-test completati nel runner (interrotto dal limite temporale prima dei PHP), 17 gruppi PHP eseguiti separatamente, lint 111/111 e parità file protetti. Totale equivalente 43 gruppi indipendenti verificati in due esecuzioni; non un singolo runner concluso. Il full reale e i nove gruppi storici non sono stati eseguiti.

@@ -1,4 +1,4 @@
-/* Parole. — UX05. Tokens, foundations, components, page layouts, responsive. */
+/* Parole. — R09C6C1. Tokens, foundations, components, page layouts, responsive. */
 :root {
     --ink: #252d27;
     --muted: #62695f;
@@ -84,6 +84,7 @@ legend { padding: 0 4px; font-weight: 650; }
 .editorial-option-actions button { padding: 9px 14px; }
 .editorial-form { margin-block: 20px; }
 .editorial-form fieldset { display: grid; gap: 12px; }
+.editorial-form .form-help code { overflow-wrap: anywhere; }
 
 /* Tables and progress */
 .table-scroll, .ranking-table { max-width: 100%; overflow-x: auto; margin: 16px 0 24px; }
@@ -93,8 +94,6 @@ th, td { text-align: left; vertical-align: top; padding: 12px 10px; border-botto
 th { font-size: 13px; font-weight: 650; }
 caption { text-align: left; color: var(--muted); padding: 8px 0; }
 progress { display: block; width: 100%; height: 12px; accent-color: var(--green); margin: 10px 0; }
-.progress { height: 7px; background: #dedfd4; border-radius: 8px; overflow: hidden; margin: 12px 0; }
-.progress span { display: block; height: 100%; background: var(--green); }
 
 /* Home and catalogue */
 .hero { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: center; padding: 30px 0 56px; }
@@ -124,7 +123,7 @@ progress { display: block; width: 100%; height: 12px; accent-color: var(--green)
 .option { display: flex; text-align: left; gap: 12px; background: var(--surface); color: var(--ink); border: 1px solid var(--control-line); font-weight: 400; }
 .answer-choice { padding: 15px; align-items: flex-start; border-radius: var(--radius); cursor: pointer; min-height: 48px; }
 .answer-choice span { white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; }
-.answer-choice:has(input:checked), .option[aria-pressed=true] { border-color: var(--green); box-shadow: inset 0 0 0 1px var(--green); background: var(--green-soft); }
+.answer-choice:has(input:checked) { border-color: var(--green); box-shadow: inset 0 0 0 1px var(--green); background: var(--green-soft); }
 .answer-choice:focus-within { outline: 3px solid var(--green); outline-offset: 3px; }
 .correct { border-color: var(--green); background: var(--green-soft); }
 .wrong { border-color: var(--danger); background: var(--danger-soft); }
@@ -140,6 +139,10 @@ progress { display: block; width: 100%; height: 12px; accent-color: var(--green)
 .result-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 24px; }
 .result-grid .panel p { margin-bottom: 8px; }
 .progress-summary, .ranking-areas { margin: 24px 0; }
+
+/* Revision-bound images: intrinsic ratio, never exceed the quiz column. */
+.quiz-media { display: block; max-width: 100%; height: auto; margin: 12px auto; object-fit: contain; }
+.answer-choice .quiz-media { margin: 8px 0 0; }
 
 /* Ranking directory and leaderboard */
 .rank-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr)); gap: 12px; margin: 24px 0; }
@@ -237,8 +240,3 @@ progress { display: block; width: 100%; height: 12px; accent-color: var(--green)
     .result-grid { gap: 10px; }
 }
 
-.editorial-form .form-help code { overflow-wrap: anywhere; }
-
-/* Revision-bound images: intrinsic ratio, never exceed the quiz column. */
-.quiz-media { display: block; max-width: 100%; height: auto; margin: 12px auto; object-fit: contain; }
-.answer-choice .quiz-media { margin: 8px 0 0; }

@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace App\Content;
-use App\Editorial\EditorialAccess;
+use App\Editorial\{EditorialAccess,EditorialAudit};
 use Doctrine\DBAL\Connection;
 use App\Infrastructure\SqlQuery;
 use App\Infrastructure\SqliteWrite;
@@ -21,7 +21,7 @@ final class RevisionMedia
             if (!$r || ($option!==null && !$this->db->fetchOne('SELECT id FROM answer_option WHERE id=? AND revision_id=?',[$option,$revision]))) throw new \DomainException('Bozza o alternativa non disponibile.');
             $this->db->insert('revision_media',['revision_id'=>$revision,'slot'=>$slot,'option_id'=>$option,'position'=>$position,'alt'=>$alt,'content'=>$bytes]+$meta,['content'=>ParameterType::BINARY]);
             $id=(int)$this->db->lastInsertId();
-            $this->db->insert('editorial_audit',['actor_id'=>$actor,'book_id'=>$r['book_id'],'question_id'=>$r['question_id'],'revision_id'=>$revision,'action'=>'save','recorded_at'=>gmdate('c')]);
+            EditorialAudit::record($this->db,$actor,(int)$r['book_id'],(int)$r['question_id'],$revision,'save');
             return $id;
         });
     }

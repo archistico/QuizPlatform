@@ -1,4 +1,5 @@
-{% extends 'base.html.twig' %}{% block body %}
+{% extends 'base.html.twig' %}
+{% block title %}Impostazioni account · Parole.{% endblock %}{% block body %}
 <h1>Impostazioni account</h1><p>Il nickname è visibile nelle classifiche. L'identificativo Google non è pubblico.</p>
 {% if error %}<p class="notice notice-error" role="alert">{{ error }}</p>{% endif %}
 <form class="panel form-stack form-narrow" method="post" action="{{ path('account_settings') }}"><input type="hidden" name="_token" value="{{ csrf_token('account-rename') }}"><div class="form-field"><label for="nickname">Nickname</label><input id="nickname" name="nickname" value="{{ profile.nickname }}" required minlength="3" maxlength="24" autocomplete="nickname" aria-describedby="nickname-help"><small id="nickname-help">Il nome visibile nelle classifiche.</small></div><button>Salva nickname</button></form>

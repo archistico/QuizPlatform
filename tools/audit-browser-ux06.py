@@ -187,6 +187,8 @@ def capture(report,page,name,width):
     report.check(not metrics['shortActions'],f'{name} {width}px: altezza azioni',metrics['shortActions'])
     report.check(all(x>=12 for x in metrics['gaps']),f'{name} {width}px: spaziatura form',metrics['gaps'])
     report.check(metrics['main']==1 and metrics['h1']==1 and metrics['style'],f'{name} {width}px: struttura e CSS')
+    title=page.title().strip()
+    report.check(title.endswith(' · Parole.') and title!=' · Parole.',f'{name} {width}px: titolo descrittivo',title)
     page.screenshot(path=str(report.out/'screenshots'/f'{name}-{width}.png'),full_page=True,animations='disabled',timeout=30000)
 
 

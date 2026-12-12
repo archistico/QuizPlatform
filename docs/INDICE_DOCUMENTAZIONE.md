@@ -1,4 +1,4 @@
-# Indice della documentazione — R09C6B1
+# Indice della documentazione — R09C6C1
 
 Il README e i documenti correnti sono il punto di ingresso. I dossier specialistici mantengono le informazioni tecniche e la storia delle decisioni; i loro gate e numeri sono quelli delle release indicate. Non eseguire istruzioni storiche senza confronto con `OPERAZIONI.md`. I nomi e percorsi storici sono conservati per non rompere riferimenti, test e build.
 

@@ -14,6 +14,7 @@ services:
     App\Command\ImportCatalogCommand: ~
     App\Catalog\PublicCatalog: ~
     App\Quiz\SessionEngine: ~
+    App\Quiz\QuizPlay: ~
     App\Identity\Accounts: ~
     App\Identity\CurrentAccount: ~
     App\Identity\GoogleOidc:

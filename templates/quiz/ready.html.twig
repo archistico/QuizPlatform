@@ -1,1 +1,2 @@
-{% extends 'base.html.twig' %}{% block body %}<section class="quiz"><h1>Riprendi la sessione</h1>{% if active and active.id == id %}{% include 'quiz/active_card.html.twig' with {active:active} only %}{% else %}<p>La sessione non è più disponibile.</p><a href="{{ path('books') }}">Biblioteca</a>{% endif %}</section>{% endblock %}
+{% extends 'base.html.twig' %}
+{% block title %}Riprendi la sessione · Parole.{% endblock %}{% block body %}<section class="quiz"><h1>Riprendi la sessione</h1>{% if active and active.id == id %}{% include 'quiz/active_card.html.twig' with {active:active} only %}{% else %}<p>La sessione non è più disponibile.</p><a href="{{ path('books') }}">Biblioteca</a>{% endif %}</section>{% endblock %}

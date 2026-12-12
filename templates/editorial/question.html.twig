@@ -1,4 +1,5 @@
 {% extends 'base.html.twig' %}
+{% block title %}Domanda {{ q.source_number }} · Redazione · Parole.{% endblock %}
 {% block body %}
 <a href="{{ path('editorial_book',{id:q.book_id}) }}">Torna al libro</a>
 <h1>Domanda {{ q.source_number }}</h1>

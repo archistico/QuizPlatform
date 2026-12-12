@@ -1,6 +1,6 @@
-# Roadmap operativa — R09C6B1B
+# Roadmap operativa — R09C6C1
 
-Baseline dati R09C5D2B; runtime R09C6B1; ultimo full locale confermato R09C5D2A (65/0/1). Il database aggiornato e le cinque regressioni mirate appartengono a D2B. R09C6A riordina documentazione e inventario senza alterare runtime, schema o contenuti.
+Baseline dati R09C5D2B; runtime R09C6C1; ultimo full riferito 58/0/10, compatibile con B1B; B2/B3/C1 da confermare. Il database aggiornato e le cinque regressioni mirate appartengono a D2B. R09C6A riordina documentazione e inventario senza alterare runtime, schema o contenuti.
 
 ## Ordine di lavoro attuale
 
@@ -9,10 +9,11 @@ Baseline dati R09C5D2B; runtime R09C6B1; ultimo full locale confermato R09C5D2A 
 | R09C6A | Eseguito, collaudo locale non ripetuto | Documentazione corrente, inventario applicativo, registro gate unico, conservazione delle evidenze e integrità del pacchetto. |
 | R09C6B1 | Implementato; full locale aperto | Ricognizione per modulo e loader tipizzato delle 14 risorse SQL, senza modifiche agli statement. |
 | R09C6B1A | Documentazione aggiornata | README con creazione SQLite, migrazioni, configurazione Google OIDC e avvio da zero. Runtime e DB invariati. |
-| R09C6B1B | Implementato; full locale aperto | Rimozione data/evidence dal progetto, archivio storico separato, registro redazionale in config, var solo DB nel pacchetto. |
-| R09C6B2 | Prossimo | Orchestrazione quiz/ranking e audit redazionale; preservare rollback e autorizzazioni. |
-| R09C6B3 | Pianificato | Confronto semantico query, ridondanze e dipendenze; raccordo con C5E. |
-| R09C6C | Pianificato | Consolidamento GUI e verifica dei flussi reali a desktop/mobile, coerenza dei messaggi, accessibilità e regressioni browser. |
+| R09C6B1B | Esito locale 58/0/10 compatibile | Rimozione data/evidence dal progetto, archivio storico separato, registro redazionale in config, var solo DB nel pacchetto. |
+| R09C6B2 | Implementato; full locale aperto | QuizPlay orchestra avvio, risposta, abbandono e cambio sessione; EditorialAudit centralizza otto scritture PHP nella transazione chiamante. |
+| R09C6B3 | Implementato; full locale aperto | Selezione quiz come risorsa SQL, contratto di parità, analisi statica ORM e dipendenze; ottimizzazioni e unificazione delle regole differite a C5E. |
+| R09C6C1 | Implementato; full locale aperto | Titoli descrittivi per 23 pagine (19 aggiunti), nomi accessibili contestuali, pulizia CSS conservativa, regressioni Chromium su fixture. |
+| R09C6C2 | Prossimo; richiede collaudo locale reale | Audit UX06 su Symfony a desktop/mobile, tastiera, flussi autenticati e messaggi; correggere soltanto difetti riprodotti. |
 | R09C6D | Pianificato | Consolidamento editoriale: registro delle segnalazioni e workflow persistente (A09), decisioni sui residui tipografici (A04), approvazioni e diritti (A14), privacy/retention (A15). Non pubblicare automaticamente. |
 | R09C6E | Pianificato | Gate cumulativo, verifica integrità, preparazione di un handoff pulito; aggiornamento del registro A01–A18. |
 | R09C5E1–E2 | Differito, non concluso | Audit prestazioni e ottimizzazioni motivate su catalogo completo e utenti sintetici; prima della beta, anche se la numerazione precede C6. Misurare prima di cambiare indici o journal. |

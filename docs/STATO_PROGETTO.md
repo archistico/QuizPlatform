@@ -1,4 +1,4 @@
-# Stato del progetto e gate — R09C6B1B
+# Stato del progetto e gate — R09C6C1
 
 Riferimento: R09C5D2B, 12 dicembre 2026. Catalogo di sviluppo: 9 libri, 12.474 domande, 12.454 pubblicate nel DB di sviluppo, 20 bozze. Ranking `local-cold-v2`, 7 migrazioni. Non è una attestazione di correttezza editoriale o di diritti di diffusione.
 
@@ -9,9 +9,11 @@ Riferimento: R09C5D2B, 12 dicembre 2026. Catalogo di sviluppo: 9 libri, 12.474 d
 | Full locale D2A, confermato dall’utente | 65 PASS / 0 FAIL / 1 SKIP | Include DBAL, Symfony about e lint Twig; risolve i due errori Windows del full precedente. |
 | D2B, regressioni mirate | 5 gruppi positivi | Nuovo DB con nove libri, import già eseguito; dettagli `evidence/r09c5d2b/`. |
 | C6A | Inventario e regressioni mirate | Nessun nuovo full locale; vedere `evidence/r09c6a/`. |
+| Full locale riferito dopo B2 | 58 PASS / 0 FAIL / 10 SKIP | Conteggio compatibile con B1B, non attestazione dei test B2; versione non identificata nel solo riepilogo. |
+| C6B3 | 42 PASS / 0 FAIL / 29 SKIP | Runner indipendente, 11 controlli di parità SQL, integrazioni locali e archivio storico non eseguiti. |
 | Browser e hosting | Gate finale aperto | Non dedurre il collaudo di tutte le pagine HTTP o di produzione dal full CLI. |
 
-Le evidenze storiche sono conservate nell’archivio separato R09C6B1B; non sono più presenti nel progetto operativo. Il full con archivio ripristina i nove gruppi storici in isolamento; il gate locale B1/B1B resta aperto.
+Le evidenze storiche sono conservate nell’archivio separato R09C6B1B; non sono più presenti nel progetto operativo. Il full con archivio ripristina i nove gruppi storici in isolamento; il gate locale B2/B3/C1 resta aperto. R09C6B3 non cambia lo stato delle criticità di dominio; è un refactoring dei confini applicativi.
 
 ## Registro corrente delle criticità
 
@@ -43,3 +45,5 @@ Totale: 7 chiuse, 5 parziali, 6 aperte (18). Registro storico e criteri iniziali
 ## Decisioni vigenti
 
 Motore a risposta singola; allenamento e competizione distinti; una sola sessione aperta per giocatore; prima esposizione indipendente dalla modalità; omissione di quesito esposto penalizzata, non esposto no; risposte confermate immutabili. Policy v2 attiva, snapshot v1 conservati. Correzioni sostanziali: decisione aperta, non utilizzare una pubblicazione tipografica come rimedio. Il materiale Vacanza e Cinema aperto resta privato, non giocabile; nessun nuovo formato. Conservare sempre il DB utente più recente e non esporre `.env.local`, credenziali o dati di sviluppo. Nessun aggiornamento automatico delle dipendenze.
+
+R09C6C1: miglioramenti semantici e CSS conservativo; non dimostra conformità WCAG né collaudo Symfony/browser reale. C6C2 resta aperto. Nessuna nuova funzionalità o decisione editoriale.

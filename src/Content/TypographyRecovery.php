@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace App\Content;
-use App\Editorial\EditorialAccess;
+use App\Editorial\{EditorialAccess,EditorialAudit};
 use Doctrine\DBAL\Connection;
 use App\Infrastructure\SqliteWrite;
 
@@ -42,7 +42,7 @@ final class TypographyRecovery
                 $this->db->insert('question_revision',['question_id'=>$r['question_id'],'revision'=>(int)$r['revision']+1,'prompt'=>$r['prompt'],'explanation'=>$r['explanation'],'status'=>'draft','prompt_markup'=>$q['prompt_markup'],'explanation_markup'=>$r['explanation_markup']]);
                 $id=(int)$this->db->lastInsertId();
                 foreach($r['options'] as $i=>$o)$this->db->insert('answer_option',['revision_id'=>$id,'position'=>$o['position'],'label'=>$o['label'],'is_correct'=>$o['is_correct'],'label_markup'=>$q['option_markup'][$i]]);
-                $this->db->insert('editorial_audit',['actor_id'=>$actor,'book_id'=>$book,'question_id'=>$r['question_id'],'revision_id'=>$id,'action'=>'save','recorded_at'=>gmdate('c')]);
+                EditorialAudit::record($this->db,$actor,$book,(int)$r['question_id'],$id,'save');
                 $created[]=['number'=>$n,'base'=>$entry['base'],'draft'=>$id];
             }
             return $report+['created'=>$created];

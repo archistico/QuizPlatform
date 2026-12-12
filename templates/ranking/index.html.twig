@@ -40,7 +40,7 @@
 {% else %}<strong>{{ board.ready_areas }}/{{ board.areas }} macroaree completate per la qualificazione</strong><small>{{ board.my_attempted }} esiti competitivi · almeno {{ board.required }} distribuiti nelle macroaree</small><progress value="{{ board.ready_areas }}" max="{{ board.areas }}" aria-label="Macroaree qualificate"></progress>{% endif %}
 {% if board.participants == 0 and board.qualifiable %}<small>Puoi essere il primo in classifica.</small>{% endif %}
 </div>{% endif %}
-<div class="rank-card-actions"><a class="button outline" href="{{ url }}">Apri classifica</a>{% if authenticated and board.kind == 'topic' %}<form method="post" action="{{ path('quiz_start',{topic:board.topic_id}) }}"><input type="hidden" name="_token" value="{{ csrf_token('start-' ~ board.topic_id) }}"><button name="mode" value="competitive">Gioca</button></form>{% else %}<a href="{{ path('book',{slug:board.slug}) }}">Argomenti</a>{% endif %}</div>
+<div class="rank-card-actions"><a class="button outline" href="{{ url }}" aria-label="Apri classifica: {{ board.title }}{% if board.kind == 'topic' %} · {{ board.book_title }}{% endif %}">Apri classifica</a>{% if authenticated and board.kind == 'topic' %}<form method="post" action="{{ path('quiz_start',{topic:board.topic_id}) }}"><input type="hidden" name="_token" value="{{ csrf_token('start-' ~ board.topic_id) }}"><button name="mode" value="competitive" aria-label="Gioca: {{ board.title }} · {{ board.book_title }}">Gioca</button></form>{% else %}<a href="{{ path('book',{slug:board.slug}) }}" aria-label="Argomenti: {{ board.book_title }}">Argomenti</a>{% endif %}</div>
 </article>
 {% else %}<p class="panel">Nessuna classifica corrisponde ai filtri. <a href="{{ path('rankings') }}">Mostra tutte</a>.</p>{% endfor %}
 </div>
