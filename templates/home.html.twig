@@ -1,0 +1,5 @@
+{% extends 'base.html.twig' %}
+{% block body %}
+<section class="hero"><div><p class="eyebrow">La curiosità è un buon inizio</p><h1>Quanto conosci<br>le parole?</h1><p>Un argomento alla volta. Dieci domande per scoprire, imparare e metterti alla prova.</p><a class="button" href="{{ path('books') }}">Esplora i quiz</a></div><div class="cover"><small>LA BIBLIOTECA</small>{% if books is not empty %}<h2>{{ books[0].title }}</h2><p>{{ books[0].author }}</p>{% else %}<h2>Nuovi libri in preparazione</h2>{% endif %}</div></section>
+<h2>Impara, senza fretta.</h2><div class="grid"><article class="panel"><h3>Scegli un argomento</h3><p>Segui la tua curiosità.</p></article><article class="panel"><h3>Mettiti alla prova</h3><p>Sessioni brevi, senza cronometro obbligatorio.</p></article><article class="panel"><h3>Scopri i tuoi progressi</h3><p>Consulta le tue statistiche, gli errori da ripassare e lo storico delle sessioni.</p></article></div>
+{% endblock %}

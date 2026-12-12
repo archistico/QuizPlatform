@@ -1,0 +1,6 @@
+{% extends 'base.html.twig' %}
+{% block body %}
+<h1>Accesso non riuscito</h1>
+<p class="notice notice-error" role="alert">{{ message }}</p>
+<a class="button" href="{{ path('login') }}">Torna alla pagina di accesso</a>
+{% endblock %}

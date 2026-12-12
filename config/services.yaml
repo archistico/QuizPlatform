@@ -1,0 +1,62 @@
+parameters:
+    env(APP_PUBLIC_ORIGIN): ''
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+    App\Controller\:
+        resource: '../src/Controller/'
+        tags: ['controller.service_arguments']
+    App\Infrastructure\SqliteMiddleware:
+        tags: ['doctrine.middleware']
+    App\Import\DraftCatalogImporter: ~
+    App\Command\ImportCatalogCommand: ~
+    App\Catalog\PublicCatalog: ~
+    App\Quiz\SessionEngine: ~
+    App\Identity\Accounts: ~
+    App\Identity\CurrentAccount: ~
+    App\Identity\GoogleOidc:
+        arguments:
+            $clientId: '%env(GOOGLE_CLIENT_ID)%'
+            $clientSecret: '%env(GOOGLE_CLIENT_SECRET)%'
+            $redirectUri: '%env(GOOGLE_REDIRECT_URI)%'
+    App\Ranking\LocalRanking: ~
+    App\Ranking\RankingEngine: ~
+    App\Command\RebuildRankingCommand: ~
+    App\Command\ActivateRankingCommand: ~
+
+    App\Ranking\Leaderboard: ~
+    App\Progress\PersonalProgress: ~
+    App\Editorial\EditorialAccess:
+        arguments:
+            $subjects: '%env(EDITOR_GOOGLE_SUBJECTS)%'
+    App\Editorial\EditorialCatalog: ~
+    App\Infrastructure\SecurityHeaders:
+        arguments:
+            $environment: '%kernel.environment%'
+
+    App\Twig\ActiveQuizExtension: ~
+
+    App\Ranking\RankingCenter: ~
+    App\Twig\InlineTextExtension: ~
+    App\Content\TypographyRecovery: ~
+    App\Command\RecoverTypographyCommand: ~
+    App\Content\MultiTypographyRecovery: ~
+    App\Command\RecoverMultiTypographyCommand: ~
+    App\Content\RevisionMedia: ~
+
+    App\Infrastructure\DatabaseBusyResponse: ~
+
+    App\Infrastructure\AuthRateLimit:
+        arguments:
+            $directory: '%kernel.project_dir%/var/security'
+            $secret: '%env(APP_SECRET)%'
+    App\Infrastructure\AuthThrottle: ~
+    App\Infrastructure\ProductionRequestGuard:
+        arguments:
+            $environment: '%kernel.environment%'
+            $debug: '%kernel.debug%'
+            $origin: '%env(APP_PUBLIC_ORIGIN)%'
+            $secret: '%env(APP_SECRET)%'
+            $callback: '%env(GOOGLE_REDIRECT_URI)%'

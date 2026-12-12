@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+{% block body %}
+<a href="{{ path('editorial_book',{id:q.book_id}) }}">Torna al libro</a>
+<h1>Domanda {{ q.source_number }}</h1>
+<p>Revisione {{ q.revision }} · {{ q.status }}</p>
+{% if q.has_media %}<p class="notice">Revisione illustrata: modifica testuale sospesa fino al supporto di un editor immagini. Anche l’approvazione dal presente editor è sospesa fino alla disponibilità dell’anteprima delle immagini.</p>{% endif %}
+<form method="post" class="panel editorial-form form-stack" data-option-editor data-min="{{ min_options }}" data-max="{{ max_options }}">
+    <input type="hidden" name="_token" value="{{ csrf_token('edit-question-' ~ id) }}">
+    <input type="hidden" name="revision" value="{{ q.id }}">
+    <p class="form-help">Formattazione facoltativa: <code>&lt;em&gt;corsivo&lt;/em&gt;</code>, <code>&lt;strong&gt;grassetto&lt;/strong&gt;</code>, <code>&lt;u&gt;sottolineato&lt;/u&gt;</code>, <code>&lt;sub&gt;</code>, <code>&lt;sup&gt;</code>, <code>&lt;br&gt;</code>, <code>&lt;span class="small-caps"&gt;</code> (maiuscoletto). Per i simboli letterali usa &amp;lt; e &amp;gt;, per la e commerciale &amp;amp;. Nessun altro tag o attributo è ammesso.</p>
+    <div class="form-field">
+        <label for="prompt">Testo della domanda</label>
+        <textarea id="prompt" name="prompt" rows="6" required>{{ inline_source(q.prompt, q.prompt_markup) }}</textarea>
+    </div>
+    <fieldset>
+        <legend>Alternative e soluzione corretta</legend>
+        <p class="form-help">Da {{ min_options }} a {{ max_options }} alternative. Seleziona una sola soluzione corretta. Le modifiche vengono registrate solo salvando la nuova bozza.</p>
+        <div class="editorial-options" data-option-list>
+            {% for o in q.options %}
+                <div class="editorial-option" data-option-row>
+                    <label class="choice-label"><input type="radio" name="correct" value="{{ loop.index }}" {% if o.is_correct %}checked{% endif %} required><span data-correct-label>Alternativa {{ loop.index }} corretta</span></label>
+                    <textarea name="options[]" rows="2" required aria-label="Alternativa {{ loop.index }}">{{ inline_source(o.label, o.label_markup) }}</textarea>
+                </div>
+            {% endfor %}
+        </div>
+        <p class="form-help" data-option-status role="status" aria-live="polite">{{ q.options|length }} alternative.</p>
+        <div data-option-add hidden><button type="button" class="outline">Aggiungi alternativa</button></div>
+        <noscript><p class="form-help">Attiva JavaScript per aggiungere, rimuovere o riordinare le alternative. Puoi comunque modificare quelle esistenti.</p></noscript>
+    </fieldset>
+    <div class="form-field">
+        <label for="explanation">Spiegazione</label>
+        <textarea id="explanation" name="explanation" rows="5">{{ inline_source(q.explanation ?? '', q.explanation_markup) }}</textarea>
+    </div>
+    <button name="action" value="save" {% if q.has_media %}disabled{% endif %}>Salva nuova bozza</button>
+</form>
+<form method="post" class="panel editorial-form form-stack">
+    <input type="hidden" name="_token" value="{{ csrf_token('edit-question-' ~ id) }}">
+    <input type="hidden" name="revision" value="{{ q.id }}">
+    <label class="choice-label"><input type="checkbox" name="confirm" value="yes" required><span>Confermo l'operazione sul contenuto salvato (non sulle modifiche non salvate).</span></label>
+    <div class="actions">
+        {% if q.status == 'draft' %}<button name="action" value="publish" {% if q.has_media %}disabled{% endif %}>Approva revisione salvata</button>{% endif %}
+        <p class="form-help">Il ritiro annulla gli esiti delle revisioni ritirate, anche nelle sessioni in corso. Le risposte storiche e le prime esposizioni restano registrate.</p><button class="destructive" name="action" value="retire">Ritira domanda e tutte le revisioni attive</button>
+    </div>
+</form>
+<h2>Revisioni</h2>
+{% for r in q.history %}<p>{{ r.revision }} · {{ r.status }}</p>{% endfor %}
+<script src="{{ app.request.basePath }}/assets/editorial-options.js" defer></script>
+{% endblock %}

@@ -1,0 +1,15 @@
+<section class="panel active-quiz" aria-label="Quiz in corso">
+    <p class="eyebrow">Quiz in corso</p>
+    <p class="muted">{{ active.book_title }}</p>
+    <h2>{{ active.topic_title }}</h2>
+    <p>{{ active.mode == 'competitive' ? 'Competizione' : 'Allenamento / ripasso' }} · {{ active.answered }}/{{ active.total }} risposte</p>
+    <progress value="{{ active.answered }}" max="{{ active.total }}" aria-label="Risposte confermate"></progress>
+    {% if active.invalidated > 0 %}<p class="notice">{{ active.invalidated }} domande annullate dalla redazione, senza penalità.</p>{% endif %}
+    <div class="quiz-actions">
+        <form method="post" action="{{ path('quiz_question',{id:active.id}) }}">
+            <input type="hidden" name="_token" value="{{ csrf_token('question-' ~ active.id) }}">
+            <button type="submit">Riprendi quiz</button>
+        </form>
+        <a class="button destructive" href="{{ path('quiz_end_confirm',{id:active.id}) }}">Termina quiz</a>
+    </div>
+</section>

@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+{% block title %}Classifiche · Parole.{% endblock %}
+{% block body %}
+<p class="eyebrow">Competizione</p>
+<h1>Classifiche</h1>
+<p>Scopri dove sei già in classifica, quali competizioni sono più partecipate e dove puoi metterti alla prova.</p>
+<section class="rank-summary" aria-label="Panoramica di tutte le classifiche">
+{% if authenticated %}<a class="panel" href="{{ path('rankings', {view:'mine',sort:'position'}) }}"><strong>{{ summary.mine }}</strong><span>Le mie classifiche</span></a>{% endif %}
+<a class="panel" href="{{ path('rankings',{view:'populated',sort:'people'}) }}"><strong>{{ summary.populated }}</strong><span>Con partecipanti</span></a>
+<a class="panel" href="{{ path('rankings',{view:'hot',sort:'hot'}) }}"><strong>{{ summary.hot }}</strong><span>Attive in 7 giorni</span><small>{{ summary.today }} nelle ultime 24 ore</small></a>
+<a class="panel" href="{{ path('rankings',{view:'empty'}) }}"><strong>{{ summary.empty }}</strong><span>Senza qualificati</span></a>
+</section>
+{% if not authenticated %}<p><a href="{{ path('login') }}">Accedi</a> per vedere le tue posizioni e i progressi di qualificazione.</p>{% endif %}
+<nav class="rank-views" aria-label="Tipo di partecipazione">
+{% set views = {'all':'Tutte','populated':'Popolate','hot':'Attive','empty':'Vuote'} %}
+{% if authenticated %}{% set views = {'all':'Tutte','mine':'Le mie','pending':'In qualificazione','populated':'Popolate','hot':'Attive','empty':'Vuote'} %}{% endif %}
+{% for key,label in views %}<a class="button {{ filters.view == key ? '' : 'outline' }}" {% if filters.view == key %}aria-current="page"{% endif %} href="{{ path('rankings',filters|merge({view:key})) }}">{{ label }} <span>({{ summary[key] }})</span></a>{% endfor %}
+</nav>
+<form class="panel rank-filters" method="get" action="{{ path('rankings') }}">
+<input type="hidden" name="view" value="{{ filters.view }}">
+<div class="rank-field rank-search"><label for="rank-q">Cerca libro, autore o argomento</label><input id="rank-q" name="q" type="search" maxlength="160" value="{{ filters.q }}" placeholder="Es. cinema, grammatica…"></div>
+<div class="rank-field"><label for="rank-book">Libro</label><select name="book" id="rank-book"><option value="">Tutti i libri</option>{% for slug,title in books %}<option value="{{ slug }}" {% if filters.book == slug %}selected{% endif %}>{{ title }}</option>{% endfor %}</select></div>
+<div class="rank-field"><label for="rank-kind">Tipo di classifica</label><select name="kind" id="rank-kind"><option value="">Tutte</option><option value="book" {% if filters.kind == 'book' %}selected{% endif %}>Generale del libro</option><option value="topic" {% if filters.kind == 'topic' %}selected{% endif %}>Per argomento</option></select></div>
+<div class="rank-field"><label for="rank-sort">Ordina per</label><select name="sort" id="rank-sort"><option value="hot" {% if filters.sort == 'hot' %}selected{% endif %}>Attività recente</option><option value="people" {% if filters.sort == 'people' %}selected{% endif %}>Numero di qualificati</option><option value="name" {% if filters.sort == 'name' %}selected{% endif %}>Nome</option>{% if authenticated %}<option value="position" {% if filters.sort == 'position' %}selected{% endif %}>La mia posizione</option>{% endif %}</select></div>
+<div class="rank-filter-actions"><button type="submit">Applica filtri</button><a href="{{ path('rankings') }}">Azzera filtri</a></div>
+</form>
+<div class="rank-results-heading"><h2>{{ total }} {{ total == 1 ? 'classifica' : 'classifiche' }}</h2><p class="muted">Attivi = giocatori distinti con nuovi esiti competitivi validi, anche non qualificati. Le omissioni competitive contano.</p></div>
+{% if policy_version == 'local-cold-v2' %}<p class="muted">Le soglie competitive si adattano alle dimensioni del catalogo. Per i temi più estesi possono servire più di 10 esiti; le risposte già registrate rimangono valide secondo le regole competitive.</p>{% endif %}
+<div class="rank-directory">
+{% for board in rows %}
+{% set url = board.kind == 'book' ? path('ranking_book',{slug:board.slug}) : path('ranking_topic',{slug:board.slug,topic:board.topic_id}) %}
+<article class="panel rank-card">
+<div class="rank-card-heading"><div class="rank-card-title"><p class="rank-context">{{ board.kind == 'book' ? 'Classifica del libro' : board.book_title ~ ' · ' ~ board.area_title }}</p><h3><a href="{{ url }}">{{ board.title }}</a></h3><small>{{ board.available }} domande disponibili{% if board.active7 > 0 %} · <span class="rank-live">Attiva di recente</span>{% endif %}</small></div>
+{% if authenticated and board.my_position is not null %}<div class="rank-mine"><strong>{{ board.my_position }}°</strong><small>La tua posizione</small><span>{{ board.my_score|number_format(board.my_precision,',','.') }}</span></div>{% endif %}</div>
+<dl class="rank-metrics"><div><dt>Qualificati</dt><dd>{{ board.participants }}</dd></div><div><dt>Attivi 24 h</dt><dd>{{ board.active24 }}</dd></div><div><dt>Attivi 7 gg</dt><dd>{{ board.active7 }}</dd></div></dl>
+{% if authenticated and board.my_position is null %}
+<div class="rank-status">
+{% if not board.qualifiable %}<strong>Qualificazione non disponibile</strong><small>La struttura attuale del libro non soddisfa i requisiti minimi.</small>
+{% elseif board.kind == 'topic' %}<strong>{{ board.my_attempted }}/{{ board.required }} esiti per qualificarti</strong><progress value="{{ min(board.my_attempted,board.required) }}" max="{{ board.required }}" aria-label="Progressi di qualificazione"></progress>
+{% else %}<strong>{{ board.ready_areas }}/{{ board.areas }} macroaree completate per la qualificazione</strong><small>{{ board.my_attempted }} esiti competitivi · almeno {{ board.required }} distribuiti nelle macroaree</small><progress value="{{ board.ready_areas }}" max="{{ board.areas }}" aria-label="Macroaree qualificate"></progress>{% endif %}
+{% if board.participants == 0 and board.qualifiable %}<small>Puoi essere il primo in classifica.</small>{% endif %}
+</div>{% endif %}
+<div class="rank-card-actions"><a class="button outline" href="{{ url }}">Apri classifica</a>{% if authenticated and board.kind == 'topic' %}<form method="post" action="{{ path('quiz_start',{topic:board.topic_id}) }}"><input type="hidden" name="_token" value="{{ csrf_token('start-' ~ board.topic_id) }}"><button name="mode" value="competitive">Gioca</button></form>{% else %}<a href="{{ path('book',{slug:board.slug}) }}">Argomenti</a>{% endif %}</div>
+</article>
+{% else %}<p class="panel">Nessuna classifica corrisponde ai filtri. <a href="{{ path('rankings') }}">Mostra tutte</a>.</p>{% endfor %}
+</div>
+{% if pages > 1 %}<nav class="rank-pagination" aria-label="Pagine delle classifiche">{% if page > 1 %}<a class="button outline" href="{{ path('rankings',filters|merge({page:page-1})) }}">Precedente</a>{% endif %}<span>Pagina {{ page }} di {{ pages }}</span>{% if page < pages %}<a class="button outline" href="{{ path('rankings',filters|merge({page:page+1})) }}">Successiva</a>{% endif %}</nav>{% endif %}
+{% endblock %}

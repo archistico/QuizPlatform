@@ -1,0 +1,635 @@
+{
+  "templates/base.html.twig": [],
+  "templates/catalog/book.html.twig": [
+    [
+      "form",
+      {
+        "method": "post",
+        "action": "{{ path('quiz_start',{topic:topic.id}) }}"
+      }
+    ],
+    [
+      "input",
+      {
+        "name": "_token",
+        "type": "hidden",
+        "value": "{{ csrf_token('start-' ~ topic.id) }}"
+      }
+    ],
+    [
+      "button",
+      {
+        "name": "mode",
+        "value": "competitive"
+      }
+    ],
+    [
+      "button",
+      {
+        "name": "mode",
+        "value": "practice"
+      }
+    ],
+    [
+      "button",
+      {
+        "name": "mode",
+        "value": "review"
+      }
+    ]
+  ],
+  "templates/catalog/books.html.twig": [],
+  "templates/editorial/book.html.twig": [
+    [
+      "form",
+      {
+        "method": "post"
+      }
+    ],
+    [
+      "input",
+      {
+        "name": "_token",
+        "type": "hidden",
+        "value": "{{ csrf_token('publish-book-' ~ book.id) }}"
+      }
+    ],
+    [
+      "input",
+      {
+        "name": "confirm",
+        "type": "checkbox",
+        "value": "yes",
+        "required": true
+      }
+    ],
+    [
+      "button",
+      {}
+    ]
+  ],
+  "templates/editorial/index.html.twig": [],
+  "templates/editorial/question.html.twig": [
+    [
+      "form",
+      {
+        "method": "post"
+      }
+    ],
+    [
+      "input",
+      {
+        "name": "_token",
+        "type": "hidden",
+        "value": "{{ csrf_token('edit-question-' ~ id) }}"
+      }
+    ],
+    [
+      "input",
+      {
+        "name": "revision",
+        "type": "hidden",
+        "value": "{{ q.id }}"
+      }
+    ],
+    [
+      "textarea",
+      {
+        "name": "prompt"
+      }
+    ],
+    [
+      "input",
+      {
+        "name": "correct",
+        "type": "radio",
+        "value": "{{ loop.index }}",
+        "required": true
+      }
+    ],
+    [
+      "textarea",
+      {
+        "name": "options[]"
+      }
+    ],
+    [
+      "button",
+      {
+        "type": "button"
+      }
+    ],
+    [
+      "textarea",
+      {
+        "name": "explanation"
+      }
+    ],
+    [
+      "button",
+      {
+        "name": "action",
+        "value": "save"
+      }
+    ],
+    [
+      "form",
+      {
+        "method": "post"
+      }
+    ],
+    [
+      "input",
+      {
+        "name": "_token",
+        "type": "hidden",
+        "value": "{{ csrf_token('edit-question-' ~ id) }}"
+      }
+    ],
+    [
+      "input",
+      {
+        "name": "revision",
+        "type": "hidden",
+        "value": "{{ q.id }}"
+      }
+    ],
+    [
+      "input",
+      {
+        "name": "confirm",
+        "type": "checkbox",
+        "value": "yes",
+        "required": true
+      }
+    ],
+    [
+      "button",
+      {
+        "name": "action",
+        "value": "publish"
+      }
+    ],
+    [
+      "button",
+      {
+        "name": "action",
+        "value": "retire"
+      }
+    ]
+  ],
+  "templates/home.html.twig": [],
+  "templates/identity/failure.html.twig": [],
+  "templates/identity/login.html.twig": [
+    [
+      "form",
+      {
+        "method": "post",
+        "action": "{{ path('google_start') }}"
+      }
+    ],
+    [
+      "input",
+      {
+        "name": "_token",
+        "type": "hidden",
+        "value": "{{ token }}"
+      }
+    ],
+    [
+      "button",
+      {
+        "type": "submit"
+      }
+    ]
+  ],
+  "templates/identity/nickname.html.twig": [
+    [
+      "form",
+      {
+        "method": "post"
+      }
+    ],
+    [
+      "input",
+      {
+        "name": "_token",
+        "type": "hidden",
+        "value": "{{ token }}"
+      }
+    ],
+    [
+      "input",
+      {
+        "name": "nickname",
+        "pattern": "[A-Za-z0-9][A-Za-z0-9_\\-]{2,23}",
+        "minlength": "3",
+        "maxlength": "24",
+        "required": true
+      }
+    ],
+    [
+      "button",
+      {
+        "type": "submit"
+      }
+    ]
+  ],
+  "templates/identity/profile.html.twig": [
+    [
+      "form",
+      {
+        "method": "post",
+        "action": "{{ path('logout') }}"
+      }
+    ],
+    [
+      "input",
+      {
+        "name": "_token",
+        "type": "hidden",
+        "value": "{{ token }}"
+      }
+    ],
+    [
+      "button",
+      {
+        "type": "submit"
+      }
+    ]
+  ],
+  "templates/identity/settings.html.twig": [
+    [
+      "form",
+      {
+        "method": "post",
+        "action": "{{ path('account_settings') }}"
+      }
+    ],
+    [
+      "input",
+      {
+        "name": "_token",
+        "type": "hidden",
+        "value": "{{ csrf_token('account-rename') }}"
+      }
+    ],
+    [
+      "input",
+      {
+        "name": "nickname",
+        "value": "{{ profile.nickname }}",
+        "minlength": "3",
+        "maxlength": "24",
+        "required": true
+      }
+    ],
+    [
+      "button",
+      {}
+    ],
+    [
+      "form",
+      {
+        "method": "post",
+        "action": "{{ path('account_delete') }}"
+      }
+    ],
+    [
+      "input",
+      {
+        "name": "_token",
+        "type": "hidden",
+        "value": "{{ csrf_token('account-delete') }}"
+      }
+    ],
+    [
+      "input",
+      {
+        "name": "confirm",
+        "type": "checkbox",
+        "value": "yes",
+        "required": true
+      }
+    ],
+    [
+      "button",
+      {}
+    ]
+  ],
+  "templates/progress/book.html.twig": [],
+  "templates/progress/history.html.twig": [
+    [
+      "form",
+      {
+        "method": "post",
+        "action": "{{ path('quiz_question',{id:s.id}) }}"
+      }
+    ],
+    [
+      "input",
+      {
+        "name": "_token",
+        "type": "hidden",
+        "value": "{{ csrf_token('question-' ~ s.id) }}"
+      }
+    ],
+    [
+      "button",
+      {}
+    ]
+  ],
+  "templates/quiz/abandon.html.twig": [
+    [
+      "form",
+      {
+        "method": "post",
+        "action": "{{ path('quiz_abandon',{id:id}) }}"
+      }
+    ],
+    [
+      "input",
+      {
+        "name": "_token",
+        "type": "hidden",
+        "value": "{{ csrf_token('abandon-' ~ id) }}"
+      }
+    ],
+    [
+      "button",
+      {}
+    ]
+  ],
+  "templates/quiz/active_card.html.twig": [
+    [
+      "form",
+      {
+        "method": "post",
+        "action": "{{ path('quiz_question',{id:active.id}) }}"
+      }
+    ],
+    [
+      "input",
+      {
+        "name": "_token",
+        "type": "hidden",
+        "value": "{{ csrf_token('question-' ~ active.id) }}"
+      }
+    ],
+    [
+      "button",
+      {
+        "type": "submit"
+      }
+    ]
+  ],
+  "templates/quiz/conflict.html.twig": [
+    [
+      "form",
+      {
+        "method": "post",
+        "action": "{{ path('quiz_switch',{id:active.id,topic:target.id}) }}"
+      }
+    ],
+    [
+      "input",
+      {
+        "name": "_token",
+        "type": "hidden",
+        "value": "{{ csrf_token('switch-' ~ active.id ~ '-' ~ target.id) }}"
+      }
+    ],
+    [
+      "input",
+      {
+        "name": "mode",
+        "type": "hidden",
+        "value": "{{ mode }}"
+      }
+    ],
+    [
+      "button",
+      {}
+    ]
+  ],
+  "templates/quiz/correction.html.twig": [
+    [
+      "form",
+      {
+        "method": "post",
+        "action": "{{ path('quiz_question',{id:id}) }}"
+      }
+    ],
+    [
+      "input",
+      {
+        "name": "_token",
+        "type": "hidden",
+        "value": "{{ csrf_token('question-' ~ id) }}"
+      }
+    ],
+    [
+      "button",
+      {}
+    ]
+  ],
+  "templates/quiz/end.html.twig": [
+    [
+      "form",
+      {
+        "method": "post",
+        "action": "{{ path('quiz_abandon',{id:active.id}) }}"
+      }
+    ],
+    [
+      "input",
+      {
+        "name": "_token",
+        "type": "hidden",
+        "value": "{{ csrf_token('abandon-' ~ active.id) }}"
+      }
+    ],
+    [
+      "button",
+      {}
+    ],
+    [
+      "form",
+      {
+        "method": "post",
+        "action": "{{ path('quiz_question',{id:active.id}) }}"
+      }
+    ],
+    [
+      "input",
+      {
+        "name": "_token",
+        "type": "hidden",
+        "value": "{{ csrf_token('question-' ~ active.id) }}"
+      }
+    ],
+    [
+      "button",
+      {}
+    ]
+  ],
+  "templates/quiz/error.html.twig": [],
+  "templates/quiz/question.html.twig": [
+    [
+      "form",
+      {
+        "method": "post",
+        "action": "{{ path('quiz_answer',{id:id}) }}"
+      }
+    ],
+    [
+      "input",
+      {
+        "name": "_token",
+        "type": "hidden",
+        "value": "{{ csrf_token('answer-' ~ id) }}"
+      }
+    ],
+    [
+      "input",
+      {
+        "name": "question",
+        "type": "hidden",
+        "value": "{{ q.id }}"
+      }
+    ],
+    [
+      "input",
+      {
+        "name": "option",
+        "type": "radio",
+        "value": "{{ o.id }}",
+        "required": true
+      }
+    ],
+    [
+      "button",
+      {}
+    ]
+  ],
+  "templates/quiz/ready.html.twig": [],
+  "templates/quiz/results.html.twig": [
+    [
+      "form",
+      {
+        "method": "post",
+        "action": "{{ path('quiz_question',{id:id}) }}"
+      }
+    ],
+    [
+      "input",
+      {
+        "name": "_token",
+        "type": "hidden",
+        "value": "{{ csrf_token('question-' ~ id) }}"
+      }
+    ],
+    [
+      "button",
+      {}
+    ]
+  ],
+  "templates/ranking/_rows.html.twig": [],
+  "templates/ranking/board.html.twig": [
+    [
+      "form",
+      {
+        "method": "post",
+        "action": "{{ path('quiz_start',{topic:topic.id}) }}"
+      }
+    ],
+    [
+      "input",
+      {
+        "name": "_token",
+        "type": "hidden",
+        "value": "{{ csrf_token('start-' ~ topic.id) }}"
+      }
+    ],
+    [
+      "button",
+      {
+        "name": "mode",
+        "value": "competitive"
+      }
+    ]
+  ],
+  "templates/ranking/index.html.twig": [
+    [
+      "form",
+      {
+        "method": "get",
+        "action": "{{ path('rankings') }}"
+      }
+    ],
+    [
+      "input",
+      {
+        "name": "view",
+        "type": "hidden",
+        "value": "{{ filters.view }}"
+      }
+    ],
+    [
+      "input",
+      {
+        "name": "q",
+        "type": "search",
+        "value": "{{ filters.q }}",
+        "maxlength": "160"
+      }
+    ],
+    [
+      "select",
+      {
+        "name": "book"
+      }
+    ],
+    [
+      "select",
+      {
+        "name": "kind"
+      }
+    ],
+    [
+      "select",
+      {
+        "name": "sort"
+      }
+    ],
+    [
+      "button",
+      {
+        "type": "submit"
+      }
+    ],
+    [
+      "form",
+      {
+        "method": "post",
+        "action": "{{ path('quiz_start',{topic:board.topic_id}) }}"
+      }
+    ],
+    [
+      "input",
+      {
+        "name": "_token",
+        "type": "hidden",
+        "value": "{{ csrf_token('start-' ~ board.topic_id) }}"
+      }
+    ],
+    [
+      "button",
+      {
+        "name": "mode",
+        "value": "competitive"
+      }
+    ]
+  ],
+  "templates/ranking/journey.html.twig": []
+}

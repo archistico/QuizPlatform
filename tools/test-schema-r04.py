@@ -1,0 +1,41 @@
+import sqlite3
+from pathlib import Path
+c=sqlite3.connect(':memory:')
+c.execute('PRAGMA foreign_keys=ON')
+c.executescript((Path(__file__).resolve().parents[1]/'database/schema-r04.sql').read_text())
+n=0
+def check(ok,label):
+ global n
+ assert ok,label
+ n+=1; print('PASS',label)
+def reject(sql,label):
+ try: c.execute(sql)
+ except sqlite3.IntegrityError: check(True,label)
+ else: raise AssertionError(label)
+check(c.execute("SELECT count(*) FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'").fetchone()[0]==14,'14 tables')
+c.execute("INSERT INTO book VALUES(1,'Demo','demo','Author','draft')")
+c.execute("INSERT INTO macro_area VALUES(1,1,'Area',1)")
+c.execute("INSERT INTO topic VALUES(1,1,'Topic',1)")
+c.execute('INSERT INTO question VALUES(1,1,1)');c.execute('INSERT INTO question VALUES(2,1,2)')
+c.execute("INSERT INTO question_revision VALUES(1,1,1,'Q1',NULL,'published')")
+c.execute("INSERT INTO question_revision VALUES(2,2,1,'Q2',NULL,'published')")
+c.execute("INSERT INTO answer_option VALUES(1,1,1,'A',1)")
+c.execute("INSERT INTO answer_option VALUES(2,2,1,'B',1)")
+c.execute("INSERT INTO app_user VALUES(1,'Demo','demo','2026-12-11')")
+c.execute("INSERT INTO quiz_session VALUES(1,1,1,'competitive','open','2026-12-11')")
+reject("INSERT INTO quiz_session VALUES(2,1,1,'competitive','open','2026-12-11')",'one open competitive session')
+reject("INSERT INTO app_user VALUES(2,'DEMO','demo','2026-12-11')",'canonical nickname uniqueness')
+reject("INSERT INTO session_question VALUES(1,1,1,2,1,NULL)",'revision belongs to question')
+c.execute("INSERT INTO session_question VALUES(1,1,1,1,1,'2026-12-11')")
+reject("INSERT INTO session_question VALUES(2,1,1,1,2,NULL)",'no duplicate question in session')
+reject("INSERT INTO quiz_response VALUES(1,1,1,2,'correct','2026-12-11')",'option belongs to revision')
+reject("INSERT INTO quiz_response VALUES(1,1,1,NULL,'correct','2026-12-11')",'answer required')
+c.execute("INSERT INTO quiz_response VALUES(1,1,1,1,'correct','2026-12-11')")
+reject("INSERT INTO quiz_response VALUES(2,1,1,1,'correct','2026-12-11')",'one response per assignment')
+c.execute('INSERT INTO first_exposure VALUES(1,1,1,1)')
+reject('INSERT INTO first_exposure VALUES(2,1,1,1)','one first exposure')
+check(not c.execute('PRAGMA foreign_key_check').fetchall(),'foreign keys consistent')
+c.execute('DELETE FROM app_user WHERE id=1')
+check(c.execute('SELECT count(*) FROM quiz_response').fetchone()[0]==0,'response deletion cascades')
+check(c.execute('SELECT count(*) FROM question').fetchone()[0]==2,'catalog preserved')
+print(f'{n} checks passed')

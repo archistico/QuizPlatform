@@ -1,0 +1,559 @@
+{
+  "format_version": 1,
+  "source_sha256": "138ad01e15dc4c5382e5c28a05a05a197c9e90e547c261ad92b6bd7cbaa6d74b",
+  "book_slug": "il-grande-libro-dei-quiz-sul-cinema",
+  "status": "private_staging_not_playable",
+  "exercises": [
+    {
+      "id": "cinema-illustrato-012",
+      "kind": "recognition",
+      "page": "Pagina012.html",
+      "area_position": 1,
+      "area_title": "I film cult",
+      "topic_title": "Illustrafilm",
+      "prompt": "Indovina il film da questi cinque elementi illustrati.",
+      "source_options": [],
+      "source_solution": {
+        "page": "Pagina015.html",
+        "heading": "ILLUSTRAFILM",
+        "following": "Forrest Gump di Robert Zemeckis",
+        "title": "Forrest Gump"
+      },
+      "images": [
+        {
+          "position": 1,
+          "source_path": "images_image7.png",
+          "source_sha256": "76a9714835de813b67a76a8d2b2a0144d5de8d51430b95c2ac2dc87f2ec7b056",
+          "source_format": "PNG",
+          "media_sha256": "82f30714f48454753d274aec1bdc285e58579518dd275984684c7543b844349e"
+        },
+        {
+          "position": 2,
+          "source_path": "images_image8.png",
+          "source_sha256": "4dd12a9598d6e42ff436ec91feeefa714eb6a036d76d62efe5f90894207c2827",
+          "source_format": "PNG",
+          "media_sha256": "91eca84981e5d9f26d494e69448a22950847705b672b94e827bc08057c0a288a"
+        },
+        {
+          "position": 3,
+          "source_path": "images_image9.png",
+          "source_sha256": "0ef9dbf40515708e1df6f7e95d1729037883f4c059b3c4a8c69ba8f085acb2e5",
+          "source_format": "PNG",
+          "media_sha256": "7951b619775f1904b103a77ecd3f0d24cab7c1655928b76f05c9ec23fb8065be"
+        },
+        {
+          "position": 4,
+          "source_path": "images_image10.png",
+          "source_sha256": "94f6babd0796afbabc4c50fef5ffdadf125d8f5ba3d0ec2dbac9af27cde32765",
+          "source_format": "PNG",
+          "media_sha256": "aa4e00e2788a56c89902060069ae73bd9577d474cd377eb6f0921235636589c5"
+        },
+        {
+          "position": 5,
+          "source_path": "images_image11.png",
+          "source_sha256": "657dee74aa18bdc27a354d2b499289a9a515bd9415b8be5ed76c59afefd995ee",
+          "source_format": "PNG",
+          "media_sha256": "e9e8ec9cba8922d5a512cdd6c125440ec16b89fd379216eeb2a2dcc5ba30638f"
+        }
+      ],
+      "status": "requires_editorial_closed_adaptation"
+    },
+    {
+      "id": "cinema-illustrato-027",
+      "kind": "recognition",
+      "page": "Pagina027.html",
+      "area_position": 2,
+      "area_title": "I grandi registi",
+      "topic_title": "Illustrafilm",
+      "prompt": "Indovina il film da questi cinque elementi illustrati.",
+      "source_options": [],
+      "source_solution": {
+        "page": "Section0002.html",
+        "heading": "ILLUSTRAFILMINCEPTION",
+        "following": null,
+        "title": "INCEPTION"
+      },
+      "images": [
+        {
+          "position": 1,
+          "source_path": "images_image.gif",
+          "source_sha256": "06458fa2ff000612d0bcabc925dee5acc32ea5850bd29d0db106ad160f6066f7",
+          "source_format": "GIF",
+          "media_sha256": "386bc522c325ee282247bd9bfe59ae8de9c42963818f3a1e7acd89f831599241"
+        }
+      ],
+      "status": "requires_editorial_closed_adaptation"
+    },
+    {
+      "id": "cinema-illustrato-039",
+      "kind": "recognition",
+      "page": "Pagina039.html",
+      "area_position": 3,
+      "area_title": "Le grandi attrici",
+      "topic_title": "Illustrafilm",
+      "prompt": "Indovina il film da questi cinque elementi illustrati.",
+      "source_options": [],
+      "source_solution": {
+        "page": "Section0004.html",
+        "heading": "ILLUSTRAFILM",
+        "following": "Thelma & Louise di Ridley Scott",
+        "title": "Thelma & Louise"
+      },
+      "images": [
+        {
+          "position": 1,
+          "source_path": "images_image23.png",
+          "source_sha256": "94633f5643ead302d1a571efcbf1a38005336ea6fd4c3bab0f59896cdcee53c9",
+          "source_format": "PNG",
+          "media_sha256": "3af52f9be1bedfb55ea59e318fdb1f00d8492a30cd7b0177e5b05e44e29d680a"
+        }
+      ],
+      "status": "requires_editorial_closed_adaptation"
+    },
+    {
+      "id": "cinema-illustrato-051",
+      "kind": "recognition",
+      "page": "Pagina051.html",
+      "area_position": 4,
+      "area_title": "I grandi attori",
+      "topic_title": "Illustrafilm",
+      "prompt": "Indovina il film da questi cinque elementi illustrati.",
+      "source_options": [],
+      "source_solution": {
+        "page": "Pagina053.html",
+        "heading": "ILLUSTRAFILM",
+        "following": "Scarface di Brian De Palma",
+        "title": "Scarface"
+      },
+      "images": [
+        {
+          "position": 1,
+          "source_path": "images_image29.png",
+          "source_sha256": "10239d30e0b6c431c7d93390737e6e5bf1b1a3f29785d6b89a77aaa9c8773f60",
+          "source_format": "PNG",
+          "media_sha256": "2d91fadf25d8a8bca19b9e6cc6056a7b2d9c0994a11f66d4139089b185829d9e"
+        }
+      ],
+      "status": "requires_editorial_closed_adaptation"
+    },
+    {
+      "id": "cinema-illustrato-065",
+      "kind": "recognition",
+      "page": "Pagina065.html",
+      "area_position": 5,
+      "area_title": "Quel genere di film",
+      "topic_title": "Illustrafilm",
+      "prompt": "Indovina il film da questi cinque elementi illustrati.",
+      "source_options": [],
+      "source_solution": {
+        "page": "Pagina068.html",
+        "heading": "ILLUSTRAFILM",
+        "following": "US di Jordan Peele",
+        "title": "US"
+      },
+      "images": [
+        {
+          "position": 1,
+          "source_path": "images_image37.png",
+          "source_sha256": "ab4761535016ea41b86ff6175662068aeab8235934b130ee9cbf8c221fce922f",
+          "source_format": "PNG",
+          "media_sha256": "d4190879c61747fc0fb8447d9380539c00cf65a2f0db05481500fe2c0867bd95"
+        }
+      ],
+      "status": "requires_editorial_closed_adaptation"
+    },
+    {
+      "id": "cinema-illustrato-080",
+      "kind": "recognition",
+      "page": "Pagina080.html",
+      "area_position": 6,
+      "area_title": "Cinema dal mondo",
+      "topic_title": "Illustrafilm",
+      "prompt": "Indovina il film da questi cinque elementi illustrati.",
+      "source_options": [],
+      "source_solution": {
+        "page": "Pagina083.html",
+        "heading": "ILLUSTRAFILM - Parasite",
+        "following": "di Bong Joon-ho",
+        "title": "Parasite"
+      },
+      "images": [
+        {
+          "position": 1,
+          "source_path": "images_image43.png",
+          "source_sha256": "53137d31af2230099271957a02cfd9b3b9366ecbdc6bef380bc91d03c8252b1f",
+          "source_format": "PNG",
+          "media_sha256": "12cd8948b7786982edd69894dd57e22738c53111cbe6e5e162c1049596ecb255"
+        },
+        {
+          "position": 2,
+          "source_path": "images_image44.png",
+          "source_sha256": "cc924ca87ff181565f389c83dbc046db3318507bc07db83a290b01cb795f855d",
+          "source_format": "PNG",
+          "media_sha256": "1676e8816c7780d5b55850551691732963f88905257b6da5d7c1a0afb0b1dbe8"
+        },
+        {
+          "position": 3,
+          "source_path": "images_image45.png",
+          "source_sha256": "f89091e76707f1ff36ceb05501561f08efae1b24c161cc64e7614da68fac6e25",
+          "source_format": "PNG",
+          "media_sha256": "060488c7692d4bc95c2e1c67c659de90783e9e9156cb43bc93a1d812f6bb08d0"
+        },
+        {
+          "position": 4,
+          "source_path": "images_image46.png",
+          "source_sha256": "660a602b65bd256fd8de2528e387a8eb1920ce8f9d1179c83064ab7dfafbb1d5",
+          "source_format": "PNG",
+          "media_sha256": "fbe00dad0bd435fe42304014344d7eec177849272439d7e9cad4babee552e45d"
+        },
+        {
+          "position": 5,
+          "source_path": "images_image47.png",
+          "source_sha256": "bc6a431e75abb4d8a277199606ce9ae6b2c50c1fa3409b0ef849ebfc86272adc",
+          "source_format": "PNG",
+          "media_sha256": "5e9efde44924e4f307d44675888af5657176f457178653d0c422ffca4cdd8db3"
+        }
+      ],
+      "status": "requires_editorial_closed_adaptation"
+    },
+    {
+      "id": "cinema-illustrato-094",
+      "kind": "recognition",
+      "page": "Pagina094.html",
+      "area_position": 7,
+      "area_title": "Remote correnti e nuove mode",
+      "topic_title": "Illustrafilm",
+      "prompt": "Indovina il film da questi cinque elementi illustrati.",
+      "source_options": [],
+      "source_solution": {
+        "page": "Pagina097.html",
+        "heading": "ILLUSTRAFILM KING KONG",
+        "following": "di Merian C. Cooper ed Ernest B. Schoedsack",
+        "title": "KING KONG"
+      },
+      "images": [
+        {
+          "position": 1,
+          "source_path": "images_image-7.png",
+          "source_sha256": "33234f5189ee53e0abe9cca705c479c57ee5d7a03cee9276c2266313c34a020b",
+          "source_format": "PNG",
+          "media_sha256": "584c14d692a5d49a3424437ea8345f43c6457a3c41ea3a554b4bc3fc21e48504"
+        }
+      ],
+      "status": "requires_editorial_closed_adaptation"
+    },
+    {
+      "id": "cinema-illustrato-109",
+      "kind": "recognition",
+      "page": "Pagina109.html",
+      "area_position": 8,
+      "area_title": "Cinema babilonia",
+      "topic_title": "Illustrafilm",
+      "prompt": "Indovina il film da questi cinque elementi illustrati.",
+      "source_options": [],
+      "source_solution": {
+        "page": "Section0007.html",
+        "heading": "Illustrafilm BOHEMIAN",
+        "following": "RAPSODY di Bryan Singer",
+        "title": "BOHEMIAN RAPSODY"
+      },
+      "images": [
+        {
+          "position": 1,
+          "source_path": "images_image59.png",
+          "source_sha256": "407c177c4dc05504dee672775bd929fd8730d8fceadb879122c58f6d1d62f2ae",
+          "source_format": "PNG",
+          "media_sha256": "2f9d7e0da1632f6ed5bc05bf8c40ced3ec69fa3bcd59aa0970125984a1b62f4f"
+        }
+      ],
+      "status": "source_title_review"
+    },
+    {
+      "id": "cinema-illustrato-122",
+      "kind": "recognition",
+      "page": "Pagina122.html",
+      "area_position": 9,
+      "area_title": "Film per ragazze e ragazzi eccezionali",
+      "topic_title": "Illustrafilm",
+      "prompt": "Indovina il film da questi cinque elementi illustrati.",
+      "source_options": [],
+      "source_solution": null,
+      "images": [
+        {
+          "position": 1,
+          "source_path": "images_image-18.png",
+          "source_sha256": "7db40a7227f3773784c05b4f2c2d8acdad8e33f544a20a406e5eb0e4ca6edb8f",
+          "source_format": "PNG",
+          "media_sha256": "1e256dd47d21afafda42800c26f1c818259340fea9b632d50e5c8dbcbf6afa1f"
+        }
+      ],
+      "status": "missing_source_solution"
+    },
+    {
+      "id": "cinema-illustrato-136",
+      "kind": "recognition",
+      "page": "Pagina136.html",
+      "area_position": 10,
+      "area_title": "Le serie tv",
+      "topic_title": "Illustraserie",
+      "prompt": "Indovina la serie da questi cinque elementi illustrati.",
+      "source_options": [],
+      "source_solution": {
+        "page": "Pagina139.html",
+        "heading": "ILLUSTRAserie DEXTER",
+        "following": "di James Manos Jr",
+        "title": "DEXTER"
+      },
+      "images": [
+        {
+          "position": 1,
+          "source_path": "images_image-24.png",
+          "source_sha256": "14ae36376e0ad996d345b6ae9ecf958e095f48652b509a55f68c957872f22b89",
+          "source_format": "PNG",
+          "media_sha256": "9cb49db38f49c2c33e63e84369d910e263466ab0cd0d50b415a49c3ee2be0668"
+        }
+      ],
+      "status": "requires_editorial_closed_adaptation"
+    }
+  ],
+  "crossword": {
+    "kind": "crossword",
+    "page": "Pagina123.html",
+    "solution_page": "Pagina124.html",
+    "paragraphs": [
+      "Risolvi il rompicapo usando le definizioni che trovi in basso!",
+      "ORIZZONTALI",
+      "1) Intelligenza Artificiale (come quella di A.I.).",
+      "3) È la città di Elsa e Anna.",
+      "10) Il fantasma verde che “smerda” i Ghostbuster.",
+      "12) È il cattivo di Hercules.",
+      "13) Il nome del “kung fu panda”.",
+      "14) È “Demolition” in un film con Sylvester Stallone.",
+      "16) Il granchio Sebastian canta “In fondo al …”.",
+      "18) È la strega schiacciata dalla casa di Dorothy.",
+      "19) Il McCAllister protagonista di Mamma, ho perso l’aereo.",
+      "23) Le Tartarughe Ninja lo ascoltano sempre.",
+      "25) Il Beatle che in The Yellow Submarine ha la giacca a righe.",
+      "26) La robottina amica di Wall-E.",
+      "VERTICALI",
+      "1) La Stazione Spaziale di Gravity.",
+      "2) Così il Genio chiama Aladdin.",
+      "3) Nemo deve starci attento…",
+      "4) Di Atlantide lo è Tritone.",
+      "5) Excalibur, in antica parola.",
+      "6) Il nome del buffo cane in Coco.",
+      "7) Scimpanzé che gioca a baseball.",
+      "8) Lo è Re Julien di Madagascar.",
+      "9) La visitano in Eurotrip.",
+      "11) È il “man” di un film orientale.",
+      "15) Iniziali della ragazza “dai capelli rossi”.",
+      "17) Cattivissimo …",
+      "19) Iniziali della cantante che doppia Puffetta in inglese.",
+      "20) Tra “Godzilla” e “Kong”.",
+      "21) Il pagliaccio più perfido.",
+      "22) Sigla della città di Totò.",
+      "24) L’Avengers Tower è sulla 200 Park …"
+    ],
+    "images": [
+      {
+        "position": 1,
+        "source_path": "images_image66.png",
+        "source_sha256": "0e3223ff9a78a7a33fb60c0be52c53cebf391d22d9978e868cfd8a2013162b8c",
+        "source_format": "PNG",
+        "media_sha256": "a72498e889164200173b6ea83381a73c05ac6efcbbef6d8b70da5e4011c2b85b"
+      }
+    ],
+    "solution_images": [
+      {
+        "position": 1,
+        "source_path": "images_image67.png",
+        "source_sha256": "e7e857760a7fcced9cbd8a3ba7ae2c878a59144004d37ee43142347cf4a34d19",
+        "source_format": "PNG",
+        "media_sha256": "e29c32027d3253ed90be9536f51bfb443e8f91c19870672cd30fc141ffae4110"
+      }
+    ],
+    "status": "unsupported_interaction"
+  },
+  "media": {
+    "82f30714f48454753d274aec1bdc285e58579518dd275984684c7543b844349e": {
+      "file": "media/82f30714f48454753d274aec1bdc285e58579518dd275984684c7543b844349e.png",
+      "sha256": "82f30714f48454753d274aec1bdc285e58579518dd275984684c7543b844349e",
+      "bytes": 14841,
+      "width": 297,
+      "height": 199,
+      "mime": "image/png",
+      "pixel_sha256": "3c6ddec11ff3295d7026e5c8d39e46a1be8e39092c39cae198b0e573e83b0419"
+    },
+    "91eca84981e5d9f26d494e69448a22950847705b672b94e827bc08057c0a288a": {
+      "file": "media/91eca84981e5d9f26d494e69448a22950847705b672b94e827bc08057c0a288a.png",
+      "sha256": "91eca84981e5d9f26d494e69448a22950847705b672b94e827bc08057c0a288a",
+      "bytes": 29057,
+      "width": 377,
+      "height": 341,
+      "mime": "image/png",
+      "pixel_sha256": "db48b3cb411a144efb9c06434a6c0732850488731721311e417f0172c879a9cc"
+    },
+    "7951b619775f1904b103a77ecd3f0d24cab7c1655928b76f05c9ec23fb8065be": {
+      "file": "media/7951b619775f1904b103a77ecd3f0d24cab7c1655928b76f05c9ec23fb8065be.png",
+      "sha256": "7951b619775f1904b103a77ecd3f0d24cab7c1655928b76f05c9ec23fb8065be",
+      "bytes": 51966,
+      "width": 566,
+      "height": 251,
+      "mime": "image/png",
+      "pixel_sha256": "328c17b06a983e4661203888374f8368a4ae479a55036fe8be2de8b1cc077717"
+    },
+    "aa4e00e2788a56c89902060069ae73bd9577d474cd377eb6f0921235636589c5": {
+      "file": "media/aa4e00e2788a56c89902060069ae73bd9577d474cd377eb6f0921235636589c5.png",
+      "sha256": "aa4e00e2788a56c89902060069ae73bd9577d474cd377eb6f0921235636589c5",
+      "bytes": 42401,
+      "width": 485,
+      "height": 519,
+      "mime": "image/png",
+      "pixel_sha256": "33066cc96d59939b194a84ff8254d1235d1329d731365dff544f8ae5b963b930"
+    },
+    "e9e8ec9cba8922d5a512cdd6c125440ec16b89fd379216eeb2a2dcc5ba30638f": {
+      "file": "media/e9e8ec9cba8922d5a512cdd6c125440ec16b89fd379216eeb2a2dcc5ba30638f.png",
+      "sha256": "e9e8ec9cba8922d5a512cdd6c125440ec16b89fd379216eeb2a2dcc5ba30638f",
+      "bytes": 51710,
+      "width": 397,
+      "height": 353,
+      "mime": "image/png",
+      "pixel_sha256": "1cf7c2301b0c79002526a2897bf725a7f157f5d0cedfb28f8183889a4077b5ea"
+    },
+    "386bc522c325ee282247bd9bfe59ae8de9c42963818f3a1e7acd89f831599241": {
+      "file": "media/386bc522c325ee282247bd9bfe59ae8de9c42963818f3a1e7acd89f831599241.png",
+      "sha256": "386bc522c325ee282247bd9bfe59ae8de9c42963818f3a1e7acd89f831599241",
+      "bytes": 76121,
+      "width": 314,
+      "height": 420,
+      "mime": "image/png",
+      "pixel_sha256": "23e8a099d87a4823c6cbed689154ca36ace070c8f7a3593165c40f6f3cb0f76d"
+    },
+    "3af52f9be1bedfb55ea59e318fdb1f00d8492a30cd7b0177e5b05e44e29d680a": {
+      "file": "media/3af52f9be1bedfb55ea59e318fdb1f00d8492a30cd7b0177e5b05e44e29d680a.png",
+      "sha256": "3af52f9be1bedfb55ea59e318fdb1f00d8492a30cd7b0177e5b05e44e29d680a",
+      "bytes": 135558,
+      "width": 500,
+      "height": 625,
+      "mime": "image/png",
+      "pixel_sha256": "6696d2e98cd01fc97fc0f7ff29fa81c0fbe2f38f639835af2ed59667dd1b08d2"
+    },
+    "2d91fadf25d8a8bca19b9e6cc6056a7b2d9c0994a11f66d4139089b185829d9e": {
+      "file": "media/2d91fadf25d8a8bca19b9e6cc6056a7b2d9c0994a11f66d4139089b185829d9e.png",
+      "sha256": "2d91fadf25d8a8bca19b9e6cc6056a7b2d9c0994a11f66d4139089b185829d9e",
+      "bytes": 164742,
+      "width": 501,
+      "height": 611,
+      "mime": "image/png",
+      "pixel_sha256": "87ccfc483d2ec4e2e6205f8ecfee60857c9f7b760f426a035233520981932087"
+    },
+    "d4190879c61747fc0fb8447d9380539c00cf65a2f0db05481500fe2c0867bd95": {
+      "file": "media/d4190879c61747fc0fb8447d9380539c00cf65a2f0db05481500fe2c0867bd95.png",
+      "sha256": "d4190879c61747fc0fb8447d9380539c00cf65a2f0db05481500fe2c0867bd95",
+      "bytes": 125519,
+      "width": 363,
+      "height": 588,
+      "mime": "image/png",
+      "pixel_sha256": "44cf664e6c6d2d65ae27ac10689072abd63e6a9f05b34c5399f8381340930031"
+    },
+    "12cd8948b7786982edd69894dd57e22738c53111cbe6e5e162c1049596ecb255": {
+      "file": "media/12cd8948b7786982edd69894dd57e22738c53111cbe6e5e162c1049596ecb255.png",
+      "sha256": "12cd8948b7786982edd69894dd57e22738c53111cbe6e5e162c1049596ecb255",
+      "bytes": 60693,
+      "width": 566,
+      "height": 221,
+      "mime": "image/png",
+      "pixel_sha256": "72d14f3a114dae2cd592196f74431fb92a7c1f31aa5ddd702846565673416a67"
+    },
+    "1676e8816c7780d5b55850551691732963f88905257b6da5d7c1a0afb0b1dbe8": {
+      "file": "media/1676e8816c7780d5b55850551691732963f88905257b6da5d7c1a0afb0b1dbe8.png",
+      "sha256": "1676e8816c7780d5b55850551691732963f88905257b6da5d7c1a0afb0b1dbe8",
+      "bytes": 52982,
+      "width": 305,
+      "height": 325,
+      "mime": "image/png",
+      "pixel_sha256": "ed663bea8f120a73d2d6932acee0c19508194303684503d8fc354b968bd0fc8f"
+    },
+    "060488c7692d4bc95c2e1c67c659de90783e9e9156cb43bc93a1d812f6bb08d0": {
+      "file": "media/060488c7692d4bc95c2e1c67c659de90783e9e9156cb43bc93a1d812f6bb08d0.png",
+      "sha256": "060488c7692d4bc95c2e1c67c659de90783e9e9156cb43bc93a1d812f6bb08d0",
+      "bytes": 52636,
+      "width": 487,
+      "height": 568,
+      "mime": "image/png",
+      "pixel_sha256": "d23271488ee157d65fb621faa227c2f0338ae8c3e0e61e028ceba4d3557d5017"
+    },
+    "fbe00dad0bd435fe42304014344d7eec177849272439d7e9cad4babee552e45d": {
+      "file": "media/fbe00dad0bd435fe42304014344d7eec177849272439d7e9cad4babee552e45d.png",
+      "sha256": "fbe00dad0bd435fe42304014344d7eec177849272439d7e9cad4babee552e45d",
+      "bytes": 16073,
+      "width": 321,
+      "height": 262,
+      "mime": "image/png",
+      "pixel_sha256": "993f8b9d32a10b8fa0e492bde72e1b36cd645effde9cf7a8673fa333fc6390e3"
+    },
+    "5e9efde44924e4f307d44675888af5657176f457178653d0c422ffca4cdd8db3": {
+      "file": "media/5e9efde44924e4f307d44675888af5657176f457178653d0c422ffca4cdd8db3.png",
+      "sha256": "5e9efde44924e4f307d44675888af5657176f457178653d0c422ffca4cdd8db3",
+      "bytes": 29675,
+      "width": 330,
+      "height": 283,
+      "mime": "image/png",
+      "pixel_sha256": "29ad377b82b211144bf62019251b4e8b8f76dd023895235e8468e865976a2ef0"
+    },
+    "584c14d692a5d49a3424437ea8345f43c6457a3c41ea3a554b4bc3fc21e48504": {
+      "file": "media/584c14d692a5d49a3424437ea8345f43c6457a3c41ea3a554b4bc3fc21e48504.png",
+      "sha256": "584c14d692a5d49a3424437ea8345f43c6457a3c41ea3a554b4bc3fc21e48504",
+      "bytes": 175487,
+      "width": 501,
+      "height": 751,
+      "mime": "image/png",
+      "pixel_sha256": "7f515d361b118e1887d899d193bd05f5697d77a9f46dd6b75421717aaf3a0511"
+    },
+    "2f9d7e0da1632f6ed5bc05bf8c40ced3ec69fa3bcd59aa0970125984a1b62f4f": {
+      "file": "media/2f9d7e0da1632f6ed5bc05bf8c40ced3ec69fa3bcd59aa0970125984a1b62f4f.png",
+      "sha256": "2f9d7e0da1632f6ed5bc05bf8c40ced3ec69fa3bcd59aa0970125984a1b62f4f",
+      "bytes": 94121,
+      "width": 501,
+      "height": 751,
+      "mime": "image/png",
+      "pixel_sha256": "052e0404a2a6cdb0fd1d798fad5222c0f20b5c833c2edd946ebb908c604d763e"
+    },
+    "1e256dd47d21afafda42800c26f1c818259340fea9b632d50e5c8dbcbf6afa1f": {
+      "file": "media/1e256dd47d21afafda42800c26f1c818259340fea9b632d50e5c8dbcbf6afa1f.png",
+      "sha256": "1e256dd47d21afafda42800c26f1c818259340fea9b632d50e5c8dbcbf6afa1f",
+      "bytes": 190080,
+      "width": 500,
+      "height": 751,
+      "mime": "image/png",
+      "pixel_sha256": "b4659cd4fe23a8bc775ec7554edbce53072036fd1fccb8fe63e50fbd116de661"
+    },
+    "9cb49db38f49c2c33e63e84369d910e263466ab0cd0d50b415a49c3ee2be0668": {
+      "file": "media/9cb49db38f49c2c33e63e84369d910e263466ab0cd0d50b415a49c3ee2be0668.png",
+      "sha256": "9cb49db38f49c2c33e63e84369d910e263466ab0cd0d50b415a49c3ee2be0668",
+      "bytes": 151230,
+      "width": 566,
+      "height": 652,
+      "mime": "image/png",
+      "pixel_sha256": "52bc43fab52a2d579563ce33ae69734996ea10364a45840887929e57a607ce9b"
+    },
+    "a72498e889164200173b6ea83381a73c05ac6efcbbef6d8b70da5e4011c2b85b": {
+      "file": "media/a72498e889164200173b6ea83381a73c05ac6efcbbef6d8b70da5e4011c2b85b.png",
+      "sha256": "a72498e889164200173b6ea83381a73c05ac6efcbbef6d8b70da5e4011c2b85b",
+      "bytes": 14855,
+      "width": 566,
+      "height": 297,
+      "mime": "image/png",
+      "pixel_sha256": "eb29387fa49f503706d9f26256c172804a219b75177e72172756a08797134a85"
+    },
+    "e29c32027d3253ed90be9536f51bfb443e8f91c19870672cd30fc141ffae4110": {
+      "file": "media/e29c32027d3253ed90be9536f51bfb443e8f91c19870672cd30fc141ffae4110.png",
+      "sha256": "e29c32027d3253ed90be9536f51bfb443e8f91c19870672cd30fc141ffae4110",
+      "bytes": 34090,
+      "width": 566,
+      "height": 297,
+      "mime": "image/png",
+      "pixel_sha256": "2993e922a1a36e62704679586acd270fd3fbb6577f69339961d28665235cc763"
+    }
+  }
+}

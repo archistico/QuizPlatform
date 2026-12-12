@@ -1,0 +1,6 @@
+<?php
+declare(strict_types=1);
+use App\Content\MultiTypographyPlan as P;
+function multiRow(int $i=1):array{return ['book_id'=>1,'book_status'=>'published','source_number'=>$i,'id'=>$i,'question_id'=>$i,'revision'=>1,'status'=>'published','prompt'=>'Question '.$i,'explanation'=>'Historical explanation','prompt_markup'=>null,'explanation_markup'=>null,'options'=>[['id'=>$i*2-1,'position'=>1,'label'=>'A','label_markup'=>null,'is_correct'=>1],['id'=>$i*2,'position'=>2,'label'=>'B','label_markup'=>null,'is_correct'=>0]]];}
+function multiCandidate(array $r,string $slug='synthetic'):array{return ['book'=>$slug,'number'=>$r['source_number'],'source'=>'source/'.$r['source_number'],'source_key'=>1,'content_sha256'=>P::digest([[$r['prompt'],...array_column($r['options'],'label')],$r['explanation'],[1]]),'markup_before_sha256'=>P::digest([[$r['prompt_markup'],...array_column($r['options'],'label_markup')],$r['explanation_markup']]),'revision'=>$r['id'],'fields'=>[['position'=>0,'markup'=>'<em>Question</em> '.$r['source_number'],'kind'=>'inline_emphasis'],['position'=>-1,'markup'=>'<strong>Historical</strong> explanation','kind'=>'inline_emphasis']],'review'=>[]];}
+function multiSource(array $q):array{return ['format_version'=>1,'sources'=>array_combine(array_map(fn($i)=>'source'.$i,range(1,8)),array_fill(0,8,str_repeat('a',64))),'candidates'=>$q];}

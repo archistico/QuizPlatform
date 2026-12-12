@@ -1,0 +1,2 @@
+CREATE TABLE editorial_audit (id INTEGER PRIMARY KEY AUTOINCREMENT, actor_id INTEGER REFERENCES app_user(id) ON DELETE SET NULL, book_id INTEGER NOT NULL REFERENCES book(id), question_id INTEGER REFERENCES question(id), revision_id INTEGER REFERENCES question_revision(id), action TEXT NOT NULL CHECK(action IN ('save','publish_revision','retire','publish_book')), recorded_at TEXT NOT NULL);
+CREATE INDEX editorial_audit_book ON editorial_audit(book_id,id);

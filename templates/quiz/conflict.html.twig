@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+{% block body %}
+<section class="quiz">
+    <h1>Hai già un quiz in corso</h1>
+    {% if unavailable|default(false) %}<p class="notice" role="alert">Il nuovo quiz non ha domande disponibili o non può essere avviato. La sessione precedente è rimasta aperta.</p>{% endif %}
+    <p>Hai selezionato <strong>{{ target.topic_title }}</strong> ({{ target.book_title }}) · {{ {competitive:'Competizione',practice:'Allenamento',review:'Ripasso'}[mode] }}.</p>
+    {% include 'quiz/active_card.html.twig' with {active:active} only %}
+    {% if not unavailable|default(false) %}
+    <p>Se termini il quiz attivo, l'eventuale domanda valida già visualizzata ma non risposta sarà registrata come omissione. Le domande non visualizzate non saranno penalizzate.</p>
+    <form method="post" action="{{ path('quiz_switch',{id:active.id,topic:target.id}) }}">
+        <input type="hidden" name="_token" value="{{ csrf_token('switch-' ~ active.id ~ '-' ~ target.id) }}">
+        <input type="hidden" name="mode" value="{{ mode }}">
+        <button class="destructive">Termina e avvia {{ target.topic_title }}</button>
+    </form>
+    {% endif %}
+    <p class="quiz-back"><a href="{{ path('book',{slug:target.book_slug}) }}">Annulla e torna agli argomenti</a></p>
+</section>
+{% endblock %}

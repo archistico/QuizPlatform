@@ -1,0 +1,19 @@
+<?php
+declare(strict_types=1);
+require dirname(__DIR__).'/vendor/autoload.php';require __DIR__.'/fixtures/typography-recovery.php';
+use App\Content\TypographyRecovery;
+use App\Editorial\EditorialAccess;
+$db=\Doctrine\DBAL\DriverManager::getConnection(['driver'=>'pdo_sqlite','memory'=>true]);$db->executeStatement('PRAGMA foreign_keys=ON');
+foreach(['schema-r04.sql','schema-r09b.sql','schema-r09c3a2.sql','schema-r09c4.sql'] as $f)foreach(explode(';',file_get_contents(dirname(__DIR__).'/database/'.$f)) as $sql)if(trim($sql)!=='')$db->executeStatement($sql);
+$db->executeStatement("INSERT INTO book VALUES(1,'Synthetic','501-quiz-lingua-italiana','Synthetic','published')");$db->executeStatement("INSERT INTO macro_area VALUES(1,1,'Area',1)");$db->executeStatement("INSERT INTO topic VALUES(1,1,'Topic',1)");
+$db->executeStatement("INSERT INTO app_user VALUES(1,'Editor','editor','2026'),(2,'Player','player','2026')");$db->executeStatement("INSERT INTO external_identity VALUES(1,1,'google','editor-sub')");
+foreach([1,2,3] as $i){$db->insert('question',['id'=>$i,'topic_id'=>1,'source_number'=>$i]);$db->insert('question_revision',['id'=>$i,'question_id'=>$i,'revision'=>1,'prompt'=>'Question '.$i,'explanation'=>'Historical explanation','status'=>'published']);foreach(['A','B'] as $j=>$l)$db->insert('answer_option',['revision_id'=>$i,'position'=>$j+1,'label'=>$l,'is_correct'=>(int)($j===0)]);}
+$engine=new \App\Quiz\SessionEngine($db);$sid=$engine->start(2,1,'competitive');$q=$engine->current(2,$sid);$engine->answer(2,$sid,$q['id'],(int)$q['options'][0]['id']);
+$tables=['question_revision','answer_option','session_question','quiz_response','first_exposure','ranking_snapshot','editorial_audit'];$snapshot=fn()=>array_map(fn($t)=>$db->fetchAllAssociative('SELECT * FROM '.$t.' ORDER BY id'),$tables);$before=$snapshot();
+$svc=new TypographyRecovery($db,new EditorialAccess($db,'editor-sub'));$s=recoverySource();$p=$svc->preview($s);$n=0;function ck($ok,$msg){global $n;if(!$ok)throw new RuntimeException($msg);++$n;echo "PASS $msg\n";}
+ck($p['counts']['ready']===2&&$p['counts']['source_review']===1,'preview correct');ck($snapshot()===$before,'preview read only');
+try{$svc->stage($s,2,$p['digest']);throw new RuntimeException('unauthorized');}catch(\Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException){ck($snapshot()===$before,'unauthorized rollback');}
+try{$svc->stage($s,1,str_repeat('0',64));throw new RuntimeException('stale accepted');}catch(DomainException){ck($snapshot()===$before,'stale digest rejected');}
+$db->executeStatement("CREATE TRIGGER fail_second BEFORE INSERT ON question_revision WHEN NEW.question_id=2 AND NEW.revision=2 BEGIN SELECT RAISE(ABORT,'test rollback'); END");try{$svc->stage($s,1,$p['digest']);throw new RuntimeException('failure not triggered');}catch(\Doctrine\DBAL\Exception){ck($snapshot()===$before,'entire batch rolled back');}$db->executeStatement('DROP TRIGGER fail_second');
+$result=$svc->stage($s,1,$p['digest']);ck(count($result['created'])===2,'two drafts staged');$after=$snapshot();foreach([2,3,4,5] as $i)ck($after[$i]===$before[$i],$tables[$i].' preserved');ck(array_slice($after[0],0,3)===$before[0]&&array_slice($after[1],0,6)===$before[1],'historical content immutable');ck(count($after[6])===2,'audit saved');
+ck($db->fetchOne('SELECT status FROM question_revision WHERE id=?',[$result['created'][0]['draft']])==='draft','not published');ck($db->fetchOne('SELECT prompt_markup FROM question_revision WHERE id=?',[$result['created'][0]['draft']])==='<em>Question 1</em>','markup restored');$p2=$svc->preview($s);ck(($p2['counts']['ready']??0)===0&&$p2['counts']['already_formatted']===2,'repeat is no-op');ck($db->fetchAllAssociative('PRAGMA foreign_key_check')===[],'foreign keys');echo "$n/$n integration checks passed\n";

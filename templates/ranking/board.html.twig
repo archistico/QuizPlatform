@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ topic ? topic.title : book.title }} · Classifica · Parole.{% endblock %}
+{% block body %}
+{% set route = topic ? 'ranking_topic' : 'ranking_book' %}
+{% set params = topic ? {slug:book.slug,topic:topic.id} : {slug:book.slug} %}
+<p class="board-breadcrumb"><a href="{{ path('rankings') }}">Classifiche</a> / <a href="{{ path('rankings',{book:book.slug}) }}">{{ book.title }}</a></p>
+<p class="eyebrow">{{ topic ? 'Classifica tematica' : 'Classifica generale del libro' }}</p>
+<h1 class="board-title">{{ topic ? topic.title : book.title }}</h1>
+<dl class="rank-metrics board-metrics"><div><dt>Qualificati</dt><dd>{{ detail.total }}</dd></div><div><dt>Attivi 24 h</dt><dd>{{ info.active24 }}</dd></div><div><dt>Attivi 7 giorni</dt><dd>{{ info.active7 }}</dd></div></dl>
+<div class="quiz-actions board-actions">
+{% if topic and authenticated %}<form method="post" action="{{ path('quiz_start',{topic:topic.id}) }}"><input type="hidden" name="_token" value="{{ csrf_token('start-' ~ topic.id) }}"><button name="mode" value="competitive">Gioca a questo quiz</button></form>{% elseif not authenticated %}<a class="button" href="{{ path('login') }}">Accedi per giocare</a>{% else %}<a class="button" href="{{ path('book',{slug:book.slug}) }}">Scegli un argomento</a>{% endif %}
+{% if topic %}<a class="button outline" href="{{ path('ranking_book',{slug:book.slug}) }}">Classifica del libro</a>{% endif %}
+<a href="{{ path('rankings',{book:book.slug,kind:'topic'}) }}">Altre classifiche tematiche</a>
+</div>
+{% if authenticated %}
+<section class="panel board-personal" aria-label="La tua situazione">
+{% if detail.mine %}<h2>La tua posizione</h2><dl class="rank-metrics"><div><dt>Posizione</dt><dd>{{ detail.mine.position }}°</dd></div><div><dt>Indice</dt><dd>{{ detail.mine.score|number_format(detail.mine.precision,',','.') }}</dd></div><div><dt>Esiti competitivi</dt><dd>{{ info.my_attempted }}</dd></div></dl>
+{% if detail.my_page != detail.page %}<a class="button outline" href="{{ path(route,params|merge({page:'mine'})) }}">Vai alla mia posizione</a>{% endif %}
+{% else %}<h2>{{ info.qualifiable ? 'Non sei ancora in classifica' : 'Qualificazione non disponibile' }}</h2>
+{% if not info.qualifiable %}<p>La struttura attuale del libro non permette di soddisfare le soglie competitive.</p>
+{% elseif topic %}<p>{{ info.my_attempted }}/{{ info.required }} esiti competitivi distinti. Ne mancano {{ max(0,info.required-info.my_attempted) }}.</p><progress max="{{ info.required }}" value="{{ min(info.my_attempted,info.required) }}" aria-label="Qualificazione tematica"></progress>
+{% else %}<p>{{ info.ready_areas }}/{{ info.areas }} macroaree qualificate · {{ info.my_attempted }} esiti competitivi.</p><progress max="{{ info.areas }}" value="{{ info.ready_areas }}" aria-label="Macroaree qualificate"></progress>{% endif %}
+{% if not topic %}<a href="{{ path('ranking_journey',{slug:book.slug}) }}">Vedi il percorso per macroarea</a>{% endif %}
+{% endif %}</section>
+{% endif %}
+{% if detail.nearby %}<section class="board-nearby"><h2>Vicino a te</h2>{% include 'ranking/_rows.html.twig' with {rows:detail.nearby,tematic:topic is not null,caption:'Giocatori immediatamente vicini nella graduatoria',empty:'Nessun giocatore'} only %}<p class="muted">A pari merito i nickname sono ordinati alfabeticamente, senza modificare la posizione.</p></section>{% endif %}
+<section aria-label="Graduatoria completa"><h2>Graduatoria</h2>
+{% if detail.total > 0 %}<p class="muted">Giocatori {{ (detail.page-1)*25+1 }}–{{ min(detail.page*25,detail.total) }} di {{ detail.total }}.</p>{% endif %}
+{% if detail.tie_previous %}<p class="board-tie">Il pari merito iniziale continua dalla pagina precedente.</p>{% endif %}
+{% include 'ranking/_rows.html.twig' with {rows:detail.rows,tematic:topic is not null,caption:'Posizioni condivise a parità di indice',empty:'Nessun giocatore qualificato.'} only %}
+{% if detail.tie_next %}<p class="board-tie">Il pari merito finale continua nella pagina successiva.</p>{% endif %}
+{% if detail.pages > 1 %}<nav class="rank-pagination" aria-label="Pagine della graduatoria">{% if detail.page > 1 %}<a class="button outline" href="{{ path(route,params|merge({page:1})) }}">Prima</a><a class="button outline" href="{{ path(route,params|merge({page:detail.page-1})) }}">Precedente</a>{% endif %}<span>Pagina {{ detail.page }} di {{ detail.pages }}</span>{% if detail.page < detail.pages %}<a class="button outline" href="{{ path(route,params|merge({page:detail.page+1})) }}">Successiva</a><a class="button outline" href="{{ path(route,params|merge({page:detail.pages})) }}">Ultima</a>{% endif %}</nav>{% endif %}
+</section>
+<p class="muted board-explanation">Indice con correttivo di affidabilità; difficoltà non ancora calibrata. I punteggi sono confrontati a sei decimali, mostrati a due salvo quando occorre distinguere risultati diversi. Gli attivi includono anche chi è in qualificazione. {% if topic %}Servono {{ info.required }} esiti competitivi distinti.{% if info.policy_version == 'local-cold-v2' and info.required > 10 %} Per gli argomenti più estesi, la soglia aumenta in base alle domande disponibili.{% endif %}{% else %}{% if info.qualifiable %}Servono almeno {{ info.required }} esiti competitivi, distribuiti secondo i requisiti di ciascuna macroarea.{% else %}La struttura del libro non permette ancora la qualificazione.{% endif %}{% endif %}</p>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends 'base.html.twig' %}
+{% block body %}<section class="quiz">
+<h1>Terminare il quiz?</h1><p class="muted">{{ active.book_title }}</p><h2>{{ active.topic_title }}</h2>
+<p>{{ active.answered }} risposte confermate su {{ active.total }}. La chiusura è definitiva.</p>
+{% if active.invalidated > 0 %}<p class="notice">{{ active.invalidated }} domande annullate dalla redazione, senza penalità.</p>{% endif %}{% if active.pending_exposed > 0 %}<p class="notice">La domanda già visualizzata e non risposta verrà registrata come omissione{% if active.mode == 'competitive' %} e potrà incidere sulla classifica{% endif %}.</p>{% endif %}
+<p>Le domande non ancora visualizzate non saranno penalizzate.</p>
+<div class="quiz-actions"><form method="post" action="{{ path('quiz_abandon',{id:active.id}) }}"><input type="hidden" name="_token" value="{{ csrf_token('abandon-' ~ active.id) }}"><button class="destructive">Termina definitivamente</button></form><form method="post" action="{{ path('quiz_question',{id:active.id}) }}"><input type="hidden" name="_token" value="{{ csrf_token('question-' ~ active.id) }}"><button class="outline">Riprendi quiz</button></form><a href="{{ path('profile') }}">Annulla</a></div>
+</section>{% endblock %}

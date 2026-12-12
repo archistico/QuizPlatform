@@ -1,0 +1,11 @@
+# R07A — Identità Google
+
+Authorization Code flow con state, nonce, PKCE S256, scadenza 10 minuti e consumo dello state una sola volta. Il server scambia il codice su endpoint Google fisso e verifica la firma RS256 tramite JWKS e firebase/php-jwt, quindi issuer, audience singola, azp se presente, scadenza, iat, nonce e sub. Non memorizza access token, ID token, email o foto. Scope openid. Nessun tokeninfo in produzione. JWKS richiesti ad ogni accesso (cache futura).
+
+L'account viene creato in transazione dopo la scelta del nickname; la coppia provider/subject identifica l'utente. Nickname ASCII 3–24 caratteri, case-insensitive, alcuni nomi riservati: scelta provvisoria, da approvare. Il conflitto di unicità non deve creare account orfani. Nessuna modifica schema. Il profilo usa una sessione Symfony con ID rigenerato al login, cookie HttpOnly, SameSite Lax, Secure automatico; HTTPS obbligatorio in produzione. CSRF per avvio accesso, nickname e logout POST. CurrentAccount è il guard esplicito da usare in ogni futura route privata; non è un firewall SecurityBundle. Non accettare ID utente dal browser. Nessuna route quiz ancora pubblica.
+
+## Configurazione
+Installare Composer e pdo_sqlite, eseguire composer install (se lock precedente, aggiornare le dipendenze in modo controllato) e migrazioni R04. Creare un OAuth client Web in Google Cloud, configurare il consent screen e gli utenti di test se necessario. Registrare esattamente URI http://127.0.0.1:8000/auth/google/callback per test locale e HTTPS per produzione. In .env.local impostare APP_SECRET casuale, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REDIRECT_URI. Non versionare .env.local. Avviare php -S 127.0.0.1:8000 -t public; aprire /accesso.
+
+## Collaudo aperto
+PHP puro: tools/test-identity-r07a.php. Non eseguiti: installazione Composer, verifica firma con JWKS reale o simulata, DBAL registrazione e collisioni concorrenti, HTTP/CSRF/session fixation, login Google reale, scadenza sessioni e configurazione proxy HTTPS. Prima del deploy: privacy, cancellazione account, moderazione, rate limiting, gestione errori e logging senza token, verifica delle dipendenze e test end-to-end. Nessuna credenziale inclusa. R07B: collegare controller quiz al guard, CSRF, interfaccia e navigazione.
